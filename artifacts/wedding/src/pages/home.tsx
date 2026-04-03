@@ -57,7 +57,7 @@ export default function Home() {
                 {muted ? "Unmute" : "Mute"}
               </button>
             </div>
-            <div className="absolute bottom-12 left-8 z-50">
+            <div className="absolute bottom-12 right-8 z-50">
               <button
                 onClick={handleSkip}
                 data-testid="skip-button"
@@ -110,7 +110,7 @@ export default function Home() {
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ delay: 2.4, duration: 1.4 }}
-                className="absolute bottom-8 left-8 z-20 flex flex-col items-start gap-3 cursor-pointer"
+                className="absolute bottom-8 right-8 z-20 flex flex-col items-end gap-3 cursor-pointer"
                 aria-label="Scroll to details"
               >
                 {/* "Scroll" label */}
