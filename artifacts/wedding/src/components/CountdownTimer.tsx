@@ -52,7 +52,7 @@ export function CountdownTimer() {
     <div className="flex justify-center gap-4 my-8" data-testid="countdown-timer">
       {timeUnits.map((unit) => (
         <div key={unit.label} className="flex flex-col items-center">
-          <div className="relative w-16 h-20 md:w-20 md:h-24 bg-[#09187b] border-2 border-primary rounded overflow-hidden flex items-center justify-center shadow-lg">
+          <div className="relative w-16 h-20 md:w-20 md:h-24 border-2 border-primary rounded overflow-hidden flex items-center justify-center shadow-lg" style={{ backgroundColor: '#f6f4f0' }}>
             <AnimatePresence mode="popLayout">
               <motion.span
                 key={unit.value}
