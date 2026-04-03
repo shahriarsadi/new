@@ -6,7 +6,6 @@ import { ScheduleTimeline } from "@/components/ScheduleTimeline";
 import videoSrc from "@assets/MOnday_Final_(Families)_1775226571539.mov";
 import bgVideoSrc from "@assets/Video_1775229611598.mp4";
 import cardImg from "@assets/image_1775230242536.png";
-import inviteImg from "@assets/IMG_9912_1775226571539.png";
 
 const sectionVariants: Variants = {
   hidden: { opacity: 0, y: 40 },
@@ -175,12 +174,12 @@ export default function Home() {
                   <div className="h-[1px] bg-primary/40 flex-1 max-w-[80px]" />
                 </div>
 
-                <div className="w-28 h-28 mx-auto mb-6 relative">
-                  <div className="absolute inset-0 border border-primary/30 rounded-full scale-110" />
+                <div className="w-full mx-auto mb-6 rounded-lg overflow-hidden border border-primary/20 shadow-[0_0_30px_rgba(0,0,0,0.6)]" style={{ maxHeight: '220px' }}>
                   <img
-                    src={inviteImg}
-                    alt="Leonard's Palazzo illustration"
-                    className="w-full h-full object-contain rounded-full opacity-90 sepia-[0.3]"
+                    src={`${import.meta.env.BASE_URL}leonards_palazzo.jpg`}
+                    alt="Leonard's Palazzo venue"
+                    className="w-full h-full object-cover"
+                    style={{ maxHeight: '220px' }}
                   />
                 </div>
 
