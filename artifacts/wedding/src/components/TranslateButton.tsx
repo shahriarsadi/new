@@ -4,9 +4,18 @@ import { useLanguage } from "@/context/LanguageContext";
 export function TranslateButton() {
   const { lang, toggle } = useLanguage();
 
+  const handleClick = () => {
+    toggle();
+    if (lang === "en") {
+      setTimeout(() => {
+        document.getElementById("countdown")?.scrollIntoView({ behavior: "smooth" });
+      }, 50);
+    }
+  };
+
   return (
     <motion.button
-      onClick={toggle}
+      onClick={handleClick}
       initial={{ opacity: 0, x: -12 }}
       animate={{ opacity: 1, x: 0 }}
       transition={{ delay: 0.8, duration: 0.5 }}
