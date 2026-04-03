@@ -101,7 +101,7 @@ export default function Home() {
                   src={cardImg}
                   alt="Wedding invitation card for Shahriar Sadi & Rida Hannan"
                   data-testid="invitation-card"
-                  className="max-h-[88dvh] w-auto max-w-full object-contain drop-shadow-[0_8px_60px_rgba(0,0,0,0.7)]"
+                  className="h-[95dvh] w-full object-contain drop-shadow-[0_8px_60px_rgba(0,0,0,0.7)]"
                 />
               </motion.div>
 
