@@ -2,6 +2,7 @@ import { useState, useRef, useEffect } from "react";
 import { motion, AnimatePresence, type Variants } from "framer-motion";
 import { CountdownTimer } from "@/components/CountdownTimer";
 import { ScheduleTimeline } from "@/components/ScheduleTimeline";
+import { AttireSection } from "@/components/AttireSection";
 
 import videoSrc from "@assets/MOnday_Final_(Families)_1775226571539.mov";
 import bgVideoSrc from "@assets/Video_1775229611598.mp4";
@@ -238,7 +239,10 @@ export default function Home() {
               </motion.div>
             </section>
 
-            {/* ─── SECTION 4: Schedule ──────────────────────────────────── */}
+            {/* ─── SECTION 4: Attire ────────────────────────────────────── */}
+            <AttireSection />
+
+            {/* ─── SECTION 5: Schedule ──────────────────────────────────── */}
             <section id="schedule" className="relative z-10 px-4 py-10">
               <motion.div
                 variants={sectionVariants}

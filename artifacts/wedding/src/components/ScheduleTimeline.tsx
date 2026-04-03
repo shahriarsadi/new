@@ -77,7 +77,7 @@ export function ScheduleTimeline() {
         <div className="flex items-center justify-center gap-4 mb-3">
           <div className="h-[1px] w-12 md:w-16" style={{ backgroundColor: '#f6f4f0', opacity: 0.4 }} />
           <p className="text-[24px] font-serif italic font-semibold tracking-wider uppercase text-primary">
-            Evening Schedule
+            Itinerary
           </p>
           <div className="h-[1px] w-12 md:w-16" style={{ backgroundColor: '#f6f4f0', opacity: 0.4 }} />
         </div>
