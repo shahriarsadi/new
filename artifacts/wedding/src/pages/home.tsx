@@ -5,65 +5,32 @@ import { ScheduleTimeline } from "@/components/ScheduleTimeline";
 
 import videoSrc from "@assets/MOnday_Final_(Families)_1775226571539.mov";
 import bgVideoSrc from "@assets/Video_1775229611598.mp4";
+import cardImg from "@assets/image_1775229810740.png";
 import inviteImg from "@assets/IMG_9912_1775226571539.png";
 
-const Divider = ({ className = "" }: { className?: string }) => (
-  <motion.div variants={staggerItem} className={`w-full flex items-center justify-center gap-4 my-6 ${className}`}>
-    <motion.div 
-      initial={{ scaleX: 0 }}
-      whileInView={{ scaleX: 1 }}
-      viewport={{ once: true }}
-      transition={{ duration: 1, ease: "easeInOut" }}
-      className="h-[1px] bg-gradient-to-r from-transparent via-[#8B6400]/60 to-[#8B6400]/60 flex-1 max-w-[150px] md:max-w-[200px] origin-right"
-    ></motion.div>
-    <svg className="w-4 h-4 text-[#8B6400] opacity-80" viewBox="0 0 24 24" fill="currentColor">
-      <path d="M12 0L14.59 9.41L24 12L14.59 14.59L12 24L9.41 14.59L0 12L9.41 9.41L12 0Z" />
-    </svg>
-    <motion.div 
-      initial={{ scaleX: 0 }}
-      whileInView={{ scaleX: 1 }}
-      viewport={{ once: true }}
-      transition={{ duration: 1, ease: "easeInOut" }}
-      className="h-[1px] bg-gradient-to-l from-transparent via-[#8B6400]/60 to-[#8B6400]/60 flex-1 max-w-[150px] md:max-w-[200px] origin-left"
-    ></motion.div>
-  </motion.div>
-);
-
-const staggerItem: Variants = {
-  hidden: { opacity: 0, y: 20 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.8, ease: [0.16, 1, 0.3, 1] } },
+const sectionVariants: Variants = {
+  hidden: { opacity: 0, y: 40 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.9, ease: [0.16, 1, 0.3, 1] } },
 };
 
 export default function Home() {
   const [videoComplete, setVideoComplete] = useState(false);
   const [muted, setMuted] = useState(true);
   const videoRef = useRef<HTMLVideoElement>(null);
-  const handleVideoEnd = () => {
-    setVideoComplete(true);
-  };
 
-  const handleSkip = () => {
-    setVideoComplete(true);
-  };
-
+  const handleVideoEnd = () => setVideoComplete(true);
+  const handleSkip = () => setVideoComplete(true);
   const toggleMute = (e: React.MouseEvent) => {
     e.stopPropagation();
     setMuted(!muted);
   };
 
-  const staggerContainer: Variants = {
-    hidden: { opacity: 0 },
-    show: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.2,
-        delayChildren: 0.4,
-      },
-    },
+  const scrollTo = (id: string) => {
+    document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
   };
 
   return (
-    <div className="min-h-[100dvh] w-full bg-background overflow-hidden relative">
+    <div className="w-full bg-black">
       <AnimatePresence mode="wait">
         {!videoComplete ? (
           <motion.div
@@ -83,7 +50,6 @@ export default function Home() {
               onEnded={handleVideoEnd}
               className="w-full h-full object-cover"
             />
-            
             <div className="absolute top-8 right-8 z-50">
               <button
                 onClick={toggleMute}
@@ -92,7 +58,6 @@ export default function Home() {
                 {muted ? "Unmute" : "Mute"}
               </button>
             </div>
-
             <div className="absolute bottom-12 left-0 right-0 flex justify-center z-50">
               <button
                 onClick={handleSkip}
@@ -109,10 +74,10 @@ export default function Home() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 1.5 }}
-            className="relative min-h-[100dvh] w-full flex justify-center items-start px-4 py-12 overflow-x-hidden"
+            className="relative w-full"
             data-testid="invitation-page"
           >
-            {/* Looping background video — full 11 seconds */}
+            {/* Persistent looping background video */}
             <video
               src={bgVideoSrc}
               autoPlay
@@ -121,197 +86,198 @@ export default function Home() {
               playsInline
               className="fixed inset-0 w-full h-full object-cover z-0"
             />
+            {/* Dark overlay so text sections are always readable */}
+            <div className="fixed inset-0 z-[1] bg-black/50 pointer-events-none" />
 
-            {/* Cream invitation card */}
-            <div className="cream-card relative z-10 w-full max-w-2xl mx-auto text-center rounded-sm shadow-[0_8px_60px_rgba(0,0,0,0.5)] px-8 md:px-12 py-8" style={{ backgroundColor: 'hsl(38, 40%, 95%)' }}>
-              
-              {/* Decorative Arch */}
-              <div className="absolute top-0 left-0 w-full h-24 md:h-32 overflow-hidden rounded-t-sm pointer-events-none" aria-hidden="true">
-                <div className="absolute top-[-80%] left-[-10%] w-[120%] h-[150%] bg-[#1B2A4A] rounded-[50%] border-b-[4px] border-[#8B6400] flex items-end justify-center pb-1">
-                  <div className="w-full h-12 opacity-40 bg-repeat bg-bottom" style={{ backgroundImage: 'url("data:image/svg+xml,%3Csvg width=\'20\' height=\'20\' viewBox=\'0 0 20 20\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cpath d=\'M10 0L20 10L10 20L0 10Z\' fill=\'none\' stroke=\'%238B6400\' stroke-width=\'1\'/%3E%3Ccircle cx=\'10\' cy=\'10\' r=\'1.5\' fill=\'%238B6400\'/%3E%3C/svg%3E")' }}></div>
-                </div>
-              </div>
-
+            {/* ─── SECTION 1: Card Hero ─────────────────────────────────── */}
+            <section className="relative z-10 min-h-[100dvh] flex flex-col items-center justify-center px-4 py-8">
               <motion.div
-                variants={staggerContainer}
-                initial="hidden"
-                animate="show"
-                className="flex flex-col items-center w-full pt-16 md:pt-20"
+                initial={{ opacity: 0, scale: 0.96 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ duration: 1.4, ease: [0.16, 1, 0.3, 1] }}
+                className="w-full flex justify-center"
               >
-                {/* Bismillah */}
-                <motion.div variants={staggerItem} className="mb-6">
-                  <p className="text-[#8B6400] italic font-serif text-sm md:text-base tracking-wide opacity-90">
-                    "In the name of Allah, the Most Gracious, the Most Merciful"
-                  </p>
-                  <svg className="w-32 h-16 mx-auto mt-2 fill-[#8B6400]/90" viewBox="0 0 100 50">
-                    <path d="M10,30 Q20,10 30,30 T50,30 T70,30 T90,30" stroke="currentColor" fill="none" strokeWidth="1" strokeLinecap="round" opacity="0.5" />
-                    <text x="50" y="30" fontSize="18" textAnchor="middle" fill="currentColor" className="font-serif">بسم الله الرحمن الرحيم</text>
-                  </svg>
-                </motion.div>
-
-                {/* Parents */}
-                <motion.div variants={staggerItem} className="mb-6 text-[#1B2A4A] max-w-lg mx-auto">
-                  <p className="text-base font-medium tracking-wide uppercase font-serif mb-2">Nurul Islam (Rulen) <span className="mx-1 text-xs lowercase italic font-normal">&</span> Ferdoushi Islam (Rujy)</p>
-                  <p className="my-1 text-sm italic font-sans leading-relaxed text-[#1B2A4A]/80">Request the honor of your presence and prayers at the</p>
-                  <p className="text-base font-medium tracking-wide uppercase font-serif mt-2">Wedding Reception (Walima) <br/><span className="text-xs lowercase italic font-sans normal-case tracking-normal text-[#1B2A4A]/80">of their beloved son</span></p>
-                </motion.div>
-
-                <Divider className="my-4" />
-
-                {/* Names */}
-                <motion.div variants={staggerItem} className="my-8 w-full flex flex-col items-center" data-testid="couple-names">
-                  <motion.h1 
-                    animate={{ opacity: [0.8, 1, 0.8], textShadow: ["0 0 0px rgba(139,100,0,0)", "0 0 15px rgba(139,100,0,0.5)", "0 0 0px rgba(139,100,0,0)"] }}
-                    transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-                    className="text-4xl md:text-5xl lg:text-6xl font-serif italic text-[#8B6400] leading-[1.2] w-full text-center tracking-wide"
-                  >
-                    Shahriar Sadi
-                  </motion.h1>
-                  <div className="my-3 flex items-center justify-center w-full">
-                    <span className="text-2xl md:text-3xl font-serif text-[#8B6400] mx-4 italic">&</span>
-                  </div>
-                  <motion.h1 
-                    animate={{ opacity: [0.8, 1, 0.8], textShadow: ["0 0 0px rgba(139,100,0,0)", "0 0 15px rgba(139,100,0,0.5)", "0 0 0px rgba(139,100,0,0)"] }}
-                    transition={{ duration: 4, repeat: Infinity, ease: "easeInOut", delay: 2 }}
-                    className="text-4xl md:text-5xl lg:text-6xl font-serif italic text-[#8B6400] leading-[1.2] w-full text-center tracking-wide"
-                  >
-                    Rida Hannan
-                  </motion.h1>
-                  <p className="mt-6 text-sm italic font-sans text-[#1B2A4A]/80 max-w-md mx-auto">
-                    beloved daughter of <br/>
-                    <span className="font-serif not-italic text-sm md:text-base font-medium text-[#1B2A4A] mt-1 block tracking-wide">Anwarul Hannan & Humyra Jaigirdar</span>
-                  </p>
-                </motion.div>
-
-                <Divider className="my-4" />
-
-                {/* Date & Time */}
-                <motion.div variants={staggerItem} className="my-6 w-full max-w-xs mx-auto">
-                  <div className="flex flex-col items-center justify-center p-4">
-                    <p className="tracking-[0.2em] font-sans text-[#1B2A4A] text-xs font-semibold uppercase mb-2">Monday</p>
-                    
-                    <div className="flex items-center justify-center gap-4 w-full mb-2">
-                      <p className="tracking-wider font-serif text-sm md:text-base text-[#1B2A4A] uppercase font-semibold">July</p>
-                      <div className="h-6 w-[1px] bg-[#8B6400]/40"></div>
-                      <motion.p 
-                        initial={{ rotateX: 90 }}
-                        whileInView={{ rotateX: 0 }}
-                        viewport={{ once: true }}
-                        transition={{ duration: 0.8, ease: "easeOut", delay: 0.2 }}
-                        className="font-serif text-3xl md:text-4xl text-[#8B6400] font-medium"
-                      >
-                        13
-                      </motion.p>
-                      <div className="h-6 w-[1px] bg-[#8B6400]/40"></div>
-                      <p className="tracking-wider font-serif text-sm md:text-base text-[#1B2A4A] uppercase font-semibold">6 PM</p>
-                    </div>
-                    
-                    <p className="tracking-[0.2em] font-sans text-[#1B2A4A] text-xs font-semibold uppercase">2026</p>
-                  </div>
-                </motion.div>
-
-                {/* Venue Section */}
-                <motion.div variants={staggerItem} className="my-6 flex flex-col items-center w-full" data-testid="venue-section">
-                  <div className="w-32 h-32 md:w-40 md:h-40 mb-6 relative">
-                    <div className="absolute inset-0 border-[1px] border-[#8B6400]/40 rounded-full scale-[1.10]"></div>
-                    <div className="absolute inset-0 border-[1px] border-[#8B6400]/20 rounded-full scale-[1.05] border-dashed"></div>
-                    <img 
-                      src={inviteImg} 
-                      alt="Venue illustration" 
-                      className="w-full h-full object-contain rounded-full opacity-90 sepia-[0.3] hue-rotate-[5deg]"
-                    />
-                  </div>
-                  
-                  <h2 className="font-serif text-2xl md:text-3xl text-[#8B6400] italic mb-3">
-                    Leonard's Palazzo
-                  </h2>
-                  <p className="text-xs md:text-sm tracking-[0.15em] text-[#1B2A4A] mb-6 max-w-sm mx-auto leading-relaxed uppercase font-sans font-medium">
-                    555 Northern Blvd <br/>
-                    Great Neck, New York 11021
-                  </p>
-
-                  <div className="w-full max-w-lg mx-auto mb-6 overflow-hidden border border-[#8B6400]/20 p-1 bg-[#8B6400]/5">
-                    <iframe
-                      title="Leonard's Palazzo location"
-                      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3017.8!2d-73.7327!3d40.7957!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c28082f8c6bb4b%3A0x6e0e6b1f5f9f7e2f!2s555%20Northern%20Blvd%2C%20Great%20Neck%2C%20NY%2011021!5e0!3m2!1sen!2sus!4v1680000000000!5m2!1sen!2sus"
-                      width="100%"
-                      height="200"
-                      style={{ border: 0 }}
-                      allowFullScreen
-                      loading="lazy"
-                      referrerPolicy="no-referrer-when-downgrade"
-                      data-testid="venue-map"
-                      className="opacity-90 grayscale-[30%] contrast-[105%]"
-                    />
-                  </div>
-
-                  <a
-                    href="https://maps.google.com/?q=555+Northern+Blvd,+Great+Neck,+NY+11021"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    data-testid="directions-link"
-                    className="group inline-flex items-center gap-2 text-[#8B6400] hover:text-[#1B2A4A] transition-colors text-xs font-sans tracking-[0.15em] uppercase font-semibold border-b border-[#8B6400]/30 hover:border-[#1B2A4A] pb-1"
-                  >
-                    <span>Get Directions</span>
-                    <svg className="w-3 h-3 transform group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 5l7 7m0 0l-7 7m7-7H3" />
-                    </svg>
-                  </a>
-                </motion.div>
-
-                {/* RSVP */}
-                <motion.div variants={staggerItem} className="my-6">
-                  <p className="text-xs md:text-sm font-sans tracking-wider text-[#1B2A4A] font-medium">
-                    Kindly RSVP by calling{" "}
-                    <a href="tel:7183108002" className="text-[#3A5B8C] hover:text-[#1B2A4A] transition-colors font-serif italic text-sm md:text-base mx-1 font-semibold">
-                      (718) 310-8002
-                    </a>
-                    {" "}by June 25th
-                  </p>
-                </motion.div>
-
-                <Divider className="my-4" />
-
-                {/* Countdown */}
-                <motion.div variants={staggerItem} className="w-full my-8">
-                  <CountdownTimer />
-                </motion.div>
-
-                {/* Evening Schedule teaser */}
-                <motion.div variants={staggerItem} className="my-8">
-                  <a
-                    href="#schedule"
-                    onClick={(e) => {
-                      e.preventDefault();
-                      document.getElementById("schedule")?.scrollIntoView({ behavior: "smooth" });
-                    }}
-                    className="group flex flex-col items-center gap-3 text-[#8B6400]/80 hover:text-[#8B6400] transition-colors cursor-pointer"
-                  >
-                    <span className="text-xs font-sans tracking-[0.2em] uppercase font-semibold">View Evening Schedule</span>
-                    <motion.div
-                      animate={{ y: [0, 5, 0] }}
-                      transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
-                      className="w-6 h-10 border border-[#8B6400]/40 rounded-full flex justify-center p-1 group-hover:border-[#8B6400] transition-colors"
-                    >
-                      <div className="w-1 h-1.5 bg-[#8B6400]/60 rounded-full mt-1"></div>
-                    </motion.div>
-                  </a>
-                </motion.div>
-
-                {/* Evening Schedule Timeline */}
-                <motion.div variants={staggerItem} className="w-full pt-8 pb-12" id="schedule">
-                  <ScheduleTimeline />
-                </motion.div>
-
-                {/* Monogram / Footer */}
-                <motion.div variants={staggerItem} className="mt-8 mb-4 relative pb-10">
-                  <div className="w-16 h-16 mx-auto flex items-center justify-center relative">
-                    <span className="font-serif text-3xl text-[#8B6400] mt-1 italic">SR</span>
-                  </div>
-                </motion.div>
-
+                <img
+                  src={cardImg}
+                  alt="Wedding invitation card for Shahriar Sadi & Rida Hannan"
+                  data-testid="invitation-card"
+                  className="max-h-[88dvh] w-auto max-w-full object-contain drop-shadow-[0_8px_40px_rgba(0,0,0,0.8)]"
+                  style={{ mixBlendMode: "screen" }}
+                />
               </motion.div>
-            </div>
+
+              {/* Scroll cue */}
+              <motion.button
+                onClick={() => scrollTo("countdown")}
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ delay: 2, duration: 1 }}
+                className="absolute bottom-8 left-0 right-0 flex flex-col items-center gap-2 cursor-pointer group"
+                aria-label="Scroll to details"
+              >
+                <span className="text-white/60 text-xs font-sans tracking-[0.2em] uppercase group-hover:text-white/90 transition-colors">
+                  Scroll to explore
+                </span>
+                <motion.div
+                  animate={{ y: [0, 6, 0] }}
+                  transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
+                  className="w-5 h-8 border border-white/30 rounded-full flex justify-center pt-1.5 group-hover:border-white/60 transition-colors"
+                >
+                  <div className="w-0.5 h-2 bg-white/50 rounded-full" />
+                </motion.div>
+              </motion.button>
+            </section>
+
+            {/* ─── SECTION 2: Countdown ─────────────────────────────────── */}
+            <section id="countdown" className="relative z-10 min-h-[60dvh] flex flex-col items-center justify-center px-4 py-16">
+              <motion.div
+                variants={sectionVariants}
+                initial="hidden"
+                whileInView="show"
+                viewport={{ once: true, amount: 0.3 }}
+                className="w-full max-w-xl text-center"
+              >
+                <div className="flex items-center justify-center gap-4 mb-8">
+                  <div className="h-[1px] bg-primary/40 flex-1 max-w-[80px]" />
+                  <p className="text-primary/80 text-xs font-sans tracking-[0.3em] uppercase">The Day Approaches</p>
+                  <div className="h-[1px] bg-primary/40 flex-1 max-w-[80px]" />
+                </div>
+                <CountdownTimer />
+              </motion.div>
+
+              <motion.button
+                onClick={() => scrollTo("venue")}
+                variants={sectionVariants}
+                initial="hidden"
+                whileInView="show"
+                viewport={{ once: true }}
+                className="mt-12 flex flex-col items-center gap-2 cursor-pointer group"
+                aria-label="Scroll to venue"
+              >
+                <motion.div
+                  animate={{ y: [0, 6, 0] }}
+                  transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
+                  className="w-5 h-8 border border-primary/30 rounded-full flex justify-center pt-1.5 group-hover:border-primary/60 transition-colors"
+                >
+                  <div className="w-0.5 h-2 bg-primary/50 rounded-full" />
+                </motion.div>
+              </motion.button>
+            </section>
+
+            {/* ─── SECTION 3: Venue & Map ───────────────────────────────── */}
+            <section id="venue" className="relative z-10 min-h-[70dvh] flex flex-col items-center justify-center px-4 py-16" data-testid="venue-section">
+              <motion.div
+                variants={sectionVariants}
+                initial="hidden"
+                whileInView="show"
+                viewport={{ once: true, amount: 0.2 }}
+                className="w-full max-w-xl text-center"
+              >
+                <div className="flex items-center justify-center gap-4 mb-8">
+                  <div className="h-[1px] bg-primary/40 flex-1 max-w-[80px]" />
+                  <p className="text-primary/80 text-xs font-sans tracking-[0.3em] uppercase">The Venue</p>
+                  <div className="h-[1px] bg-primary/40 flex-1 max-w-[80px]" />
+                </div>
+
+                <div className="w-28 h-28 mx-auto mb-6 relative">
+                  <div className="absolute inset-0 border border-primary/30 rounded-full scale-110" />
+                  <img
+                    src={inviteImg}
+                    alt="Leonard's Palazzo illustration"
+                    className="w-full h-full object-contain rounded-full opacity-90 sepia-[0.3]"
+                  />
+                </div>
+
+                <h2 className="font-serif text-3xl md:text-4xl text-primary italic mb-2">
+                  Leonard's Palazzo
+                </h2>
+                <p className="text-white/70 text-xs md:text-sm tracking-[0.18em] uppercase font-sans mb-8">
+                  555 Northern Blvd · Great Neck, New York 11021
+                </p>
+
+                <div className="w-full mx-auto mb-6 rounded-lg overflow-hidden border border-primary/30 shadow-[0_0_30px_rgba(0,0,0,0.6)]">
+                  <iframe
+                    title="Leonard's Palazzo location"
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3017.8!2d-73.7327!3d40.7957!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c28082f8c6bb4b%3A0x6e0e6b1f5f9f7e2f!2s555%20Northern%20Blvd%2C%20Great%20Neck%2C%20NY%2011021!5e0!3m2!1sen!2sus!4v1680000000000!5m2!1sen!2sus"
+                    width="100%"
+                    height="220"
+                    style={{ border: 0 }}
+                    allowFullScreen
+                    loading="lazy"
+                    referrerPolicy="no-referrer-when-downgrade"
+                    data-testid="venue-map"
+                  />
+                </div>
+
+                <a
+                  href="https://maps.google.com/?q=555+Northern+Blvd,+Great+Neck,+NY+11021"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-testid="directions-link"
+                  className="inline-flex items-center gap-2 border border-primary text-primary hover:bg-primary hover:text-black transition-all px-7 py-2.5 rounded-full text-xs font-sans tracking-[0.2em] uppercase font-semibold"
+                >
+                  Get Directions
+                  <svg className="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                  </svg>
+                </a>
+              </motion.div>
+
+              <motion.button
+                onClick={() => scrollTo("schedule")}
+                variants={sectionVariants}
+                initial="hidden"
+                whileInView="show"
+                viewport={{ once: true }}
+                className="mt-12 flex flex-col items-center gap-2 cursor-pointer group"
+                aria-label="Scroll to schedule"
+              >
+                <span className="text-white/50 text-xs font-sans tracking-[0.2em] uppercase group-hover:text-white/80 transition-colors">
+                  View Evening Schedule
+                </span>
+                <motion.div
+                  animate={{ y: [0, 6, 0] }}
+                  transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
+                  className="w-5 h-8 border border-white/20 rounded-full flex justify-center pt-1.5 group-hover:border-white/50 transition-colors"
+                >
+                  <div className="w-0.5 h-2 bg-white/40 rounded-full" />
+                </motion.div>
+              </motion.button>
+            </section>
+
+            {/* ─── SECTION 4: Schedule ──────────────────────────────────── */}
+            <section id="schedule" className="relative z-10 px-4 py-16 pb-24">
+              <motion.div
+                variants={sectionVariants}
+                initial="hidden"
+                whileInView="show"
+                viewport={{ once: true, amount: 0.1 }}
+                className="w-full max-w-xl mx-auto text-center mb-10"
+              >
+                <div className="flex items-center justify-center gap-4 mb-2">
+                  <div className="h-[1px] bg-primary/40 flex-1 max-w-[80px]" />
+                  <p className="text-primary/80 text-xs font-sans tracking-[0.3em] uppercase">The Evening</p>
+                  <div className="h-[1px] bg-primary/40 flex-1 max-w-[80px]" />
+                </div>
+                <p className="text-white/50 text-xs font-sans italic mt-2">July 13, 2026 · Leonard's Palazzo</p>
+              </motion.div>
+
+              <ScheduleTimeline />
+
+              {/* Monogram footer */}
+              <motion.div
+                variants={sectionVariants}
+                initial="hidden"
+                whileInView="show"
+                viewport={{ once: true }}
+                className="mt-16 text-center"
+              >
+                <div className="w-16 h-16 mx-auto border border-primary/50 rounded-full flex items-center justify-center relative">
+                  <div className="absolute inset-2 border border-primary/20 rounded-full border-dashed" />
+                  <span className="font-serif text-2xl text-primary italic">SR</span>
+                </div>
+              </motion.div>
+            </section>
           </motion.div>
         )}
       </AnimatePresence>
