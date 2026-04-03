@@ -1,9 +1,7 @@
-import { useState, useRef, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { useState, useRef } from "react";
+import { motion, AnimatePresence, type Variants } from "framer-motion";
 import { CountdownTimer } from "@/components/CountdownTimer";
 
-// Assets will be imported dynamically if provided by vite aliases or resolved statically
-// We can use the requested imports:
 import videoSrc from "@assets/MOnday_Final_(Families)_1775226571539.mov";
 import inviteImg from "@assets/IMG_9912_1775226571539.png";
 
@@ -25,7 +23,7 @@ export default function Home() {
     setMuted(!muted);
   };
 
-  const staggerContainer = {
+  const staggerContainer: Variants = {
     hidden: { opacity: 0 },
     show: {
       opacity: 1,
@@ -36,7 +34,7 @@ export default function Home() {
     },
   };
 
-  const staggerItem = {
+  const staggerItem: Variants = {
     hidden: { opacity: 0, y: 20 },
     show: { opacity: 1, y: 0, transition: { duration: 0.8, ease: "easeOut" } },
   };
