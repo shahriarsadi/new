@@ -104,45 +104,57 @@ export default function Home() {
                 />
               </motion.div>
 
-              {/* Scroll cue — sleek line + chevrons */}
+              {/* Scroll cue — prominent glowing ring */}
               <motion.button
                 onClick={() => scrollTo("countdown")}
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
-                transition={{ delay: 2.2, duration: 1.2 }}
-                className="absolute bottom-5 left-0 right-0 z-20 flex flex-col items-center gap-1.5 cursor-pointer group"
+                transition={{ delay: 2.4, duration: 1.4 }}
+                className="absolute bottom-8 left-0 right-0 z-20 flex flex-col items-center gap-3 cursor-pointer"
                 aria-label="Scroll to details"
               >
-                {/* Animated vertical line with traveling dot */}
-                <div className="relative w-[1px] h-10 bg-white/15 overflow-hidden">
+                {/* "Scroll" label */}
+                <motion.span
+                  className="text-[11px] tracking-[0.5em] uppercase font-serif text-primary"
+                  animate={{ opacity: [0.5, 1, 0.5] }}
+                  transition={{ duration: 2.5, repeat: Infinity, ease: "easeInOut" }}
+                >
+                  Scroll
+                </motion.span>
+
+                {/* Ring + bouncing chevron */}
+                <div className="relative flex items-center justify-center w-14 h-14">
+                  {/* Outer pulse ring */}
                   <motion.div
-                    className="absolute top-0 left-0 w-full bg-gradient-to-b from-transparent via-primary to-transparent"
-                    style={{ height: "40%" }}
-                    animate={{ y: ["-100%", "300%"] }}
-                    transition={{ duration: 1.6, repeat: Infinity, ease: "easeInOut", repeatDelay: 0.2 }}
+                    className="absolute inset-0 rounded-full border border-primary"
+                    animate={{ scale: [1, 1.6], opacity: [0.6, 0] }}
+                    transition={{ duration: 2, repeat: Infinity, ease: "easeOut" }}
                   />
-                </div>
-                {/* Cascading chevrons */}
-                <div className="flex flex-col items-center -gap-1">
-                  {[0, 0.15, 0.3].map((delay) => (
+                  {/* Second staggered pulse */}
+                  <motion.div
+                    className="absolute inset-0 rounded-full border border-primary"
+                    animate={{ scale: [1, 1.6], opacity: [0.6, 0] }}
+                    transition={{ duration: 2, repeat: Infinity, ease: "easeOut", delay: 0.7 }}
+                  />
+                  {/* Inner filled circle */}
+                  <div
+                    className="w-11 h-11 rounded-full flex items-center justify-center backdrop-blur-sm shadow-lg"
+                    style={{ background: 'rgba(181,133,93,0.15)', border: '1.5px solid #b5855d' }}
+                  >
                     <motion.svg
-                      key={delay}
-                      width="14"
-                      height="8"
-                      viewBox="0 0 14 8"
-                      fill="none"
-                      animate={{ opacity: [0.2, 0.9, 0.2] }}
-                      transition={{ duration: 1.4, repeat: Infinity, ease: "easeInOut", delay }}
+                      width="16" height="10" viewBox="0 0 16 10" fill="none"
+                      animate={{ y: [0, 4, 0] }}
+                      transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}
                     >
-                      <path d="M1 1L7 7L13 1" stroke="white" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                      <path d="M1 1L8 8.5L15 1" stroke="#b5855d" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
                     </motion.svg>
-                  ))}
+                  </div>
                 </div>
               </motion.button>
             </section>
 
             {/* ─── SECTION 2: Countdown ─────────────────────────────────── */}
-            <section id="countdown" className="relative z-10 px-4 py-20">
+            <section id="countdown" className="relative z-10 px-4 py-10">
               <motion.div
                 variants={sectionVariants}
                 initial="hidden"
@@ -152,7 +164,7 @@ export default function Home() {
               >
                 <div className="flex items-center justify-center gap-4 mb-8">
                   <div className="h-[1px] bg-primary/40 flex-1 max-w-[80px]" />
-                  <p className="text-[24px] font-sans font-medium tracking-[0.3em] uppercase text-primary">The Day Approaches</p>
+                  <p className="text-[24px] font-sans font-bold tracking-[0.3em] uppercase text-primary">The Day Approaches</p>
                   <div className="h-[1px] bg-primary/40 flex-1 max-w-[80px]" />
                 </div>
                 <CountdownTimer />
@@ -160,7 +172,7 @@ export default function Home() {
             </section>
 
             {/* ─── SECTION 3: Venue & Map ───────────────────────────────── */}
-            <section id="venue" className="relative z-10 px-4 py-20" data-testid="venue-section">
+            <section id="venue" className="relative z-10 px-4 py-10" data-testid="venue-section">
               <motion.div
                 variants={sectionVariants}
                 initial="hidden"
@@ -221,7 +233,7 @@ export default function Home() {
             </section>
 
             {/* ─── SECTION 4: Schedule ──────────────────────────────────── */}
-            <section id="schedule" className="relative z-10 px-4 py-16">
+            <section id="schedule" className="relative z-10 px-4 py-10">
               <motion.div
                 variants={sectionVariants}
                 initial="hidden"

@@ -55,7 +55,7 @@ export function CountdownTimer() {
       {timeUnits.map((unit) => (
         <div key={unit.label} className="flex flex-col items-center">
           {/* Box: navy interior, bronze border */}
-          <div className="relative w-16 h-20 md:w-20 md:h-24 bg-[#09187b] border-2 border-[#f6f4f0] rounded overflow-hidden flex items-center justify-center shadow-lg">
+          <div className="relative w-16 h-20 md:w-20 md:h-24 bg-[#09187b] border-2 border-primary rounded overflow-hidden flex items-center justify-center shadow-lg">
             <AnimatePresence mode="popLayout">
               <motion.span
                 key={unit.value}
@@ -63,16 +63,16 @@ export function CountdownTimer() {
                 animate={{ y: 0, opacity: 1 }}
                 exit={{ y: 20, opacity: 0 }}
                 transition={{ duration: 0.3 }}
-                className="font-serif font-semibold"
-                style={{ fontSize: '24px', color: '#f6f4f0' }}
+                className="font-serif font-semibold text-primary"
+                style={{ fontSize: '24px' }}
               >
                 {unit.value.toString().padStart(2, '0')}
               </motion.span>
             </AnimatePresence>
-            <div className="absolute top-1/2 left-0 right-0 h-[1px] bg-[#f6f4f0]/30 -translate-y-1/2" />
+            <div className="absolute top-1/2 left-0 right-0 h-[1px] bg-primary/20 -translate-y-1/2" />
           </div>
-          {/* Label: bronze, medium weight */}
-          <span className="mt-3 text-[12px] tracking-widest uppercase font-serif font-medium text-primary">
+          {/* Label: ivory/white */}
+          <span className="mt-3 text-[12px] tracking-widest uppercase font-serif font-medium" style={{ color: '#f6f4f0' }}>
             {unit.label}
           </span>
         </div>
