@@ -90,28 +90,28 @@ export default function Home() {
             <div className="fixed inset-0 z-[1] bg-black/50 pointer-events-none" />
 
             {/* ─── SECTION 1: Card Hero ─────────────────────────────────── */}
-            <section className="relative z-10 min-h-[100dvh] flex flex-col items-center justify-center px-4 py-8">
+            <section className="relative z-10 h-[100dvh] overflow-hidden">
               <motion.div
-                initial={{ opacity: 0, scale: 0.96 }}
+                initial={{ opacity: 0, scale: 0.97 }}
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ duration: 1.4, ease: [0.16, 1, 0.3, 1] }}
-                className="w-full flex justify-center"
+                className="absolute inset-0 flex items-center justify-center"
               >
                 <img
                   src={cardImg}
                   alt="Wedding invitation card for Shahriar Sadi & Rida Hannan"
                   data-testid="invitation-card"
-                  className="h-[95dvh] w-full object-contain drop-shadow-[0_8px_60px_rgba(0,0,0,0.7)]"
+                  className="absolute inset-0 w-full h-full object-contain drop-shadow-[0_8px_60px_rgba(0,0,0,0.7)]"
                 />
               </motion.div>
 
-              {/* Scroll cue */}
+              {/* Scroll cue — pinned to bottom, above the card */}
               <motion.button
                 onClick={() => scrollTo("countdown")}
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ delay: 2, duration: 1 }}
-                className="absolute bottom-8 left-0 right-0 flex flex-col items-center gap-2 cursor-pointer group"
+                className="absolute bottom-6 left-0 right-0 z-20 flex flex-col items-center gap-2 cursor-pointer group"
                 aria-label="Scroll to details"
               >
                 <span className="text-white/60 text-xs font-sans tracking-[0.2em] uppercase group-hover:text-white/90 transition-colors">
@@ -128,13 +128,13 @@ export default function Home() {
             </section>
 
             {/* ─── SECTION 2: Countdown ─────────────────────────────────── */}
-            <section id="countdown" className="relative z-10 min-h-[60dvh] flex flex-col items-center justify-center px-4 py-16">
+            <section id="countdown" className="relative z-10 px-4 py-20">
               <motion.div
                 variants={sectionVariants}
                 initial="hidden"
                 whileInView="show"
                 viewport={{ once: true, amount: 0.3 }}
-                className="w-full max-w-xl text-center"
+                className="w-full max-w-xl mx-auto text-center"
               >
                 <div className="flex items-center justify-center gap-4 mb-8">
                   <div className="h-[1px] bg-primary/40 flex-1 max-w-[80px]" />
@@ -143,34 +143,16 @@ export default function Home() {
                 </div>
                 <CountdownTimer />
               </motion.div>
-
-              <motion.button
-                onClick={() => scrollTo("venue")}
-                variants={sectionVariants}
-                initial="hidden"
-                whileInView="show"
-                viewport={{ once: true }}
-                className="mt-12 flex flex-col items-center gap-2 cursor-pointer group"
-                aria-label="Scroll to venue"
-              >
-                <motion.div
-                  animate={{ y: [0, 6, 0] }}
-                  transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
-                  className="w-5 h-8 border border-primary/30 rounded-full flex justify-center pt-1.5 group-hover:border-primary/60 transition-colors"
-                >
-                  <div className="w-0.5 h-2 bg-primary/50 rounded-full" />
-                </motion.div>
-              </motion.button>
             </section>
 
             {/* ─── SECTION 3: Venue & Map ───────────────────────────────── */}
-            <section id="venue" className="relative z-10 min-h-[70dvh] flex flex-col items-center justify-center px-4 py-16" data-testid="venue-section">
+            <section id="venue" className="relative z-10 px-4 py-20" data-testid="venue-section">
               <motion.div
                 variants={sectionVariants}
                 initial="hidden"
                 whileInView="show"
                 viewport={{ once: true, amount: 0.2 }}
-                className="w-full max-w-xl text-center"
+                className="w-full max-w-xl mx-auto text-center"
               >
                 <div className="flex items-center justify-center gap-4 mb-8">
                   <div className="h-[1px] bg-primary/40 flex-1 max-w-[80px]" />
@@ -221,31 +203,10 @@ export default function Home() {
                   </svg>
                 </a>
               </motion.div>
-
-              <motion.button
-                onClick={() => scrollTo("schedule")}
-                variants={sectionVariants}
-                initial="hidden"
-                whileInView="show"
-                viewport={{ once: true }}
-                className="mt-12 flex flex-col items-center gap-2 cursor-pointer group"
-                aria-label="Scroll to schedule"
-              >
-                <span className="text-white/50 text-xs font-sans tracking-[0.2em] uppercase group-hover:text-white/80 transition-colors">
-                  View Evening Schedule
-                </span>
-                <motion.div
-                  animate={{ y: [0, 6, 0] }}
-                  transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
-                  className="w-5 h-8 border border-white/20 rounded-full flex justify-center pt-1.5 group-hover:border-white/50 transition-colors"
-                >
-                  <div className="w-0.5 h-2 bg-white/40 rounded-full" />
-                </motion.div>
-              </motion.button>
             </section>
 
             {/* ─── SECTION 4: Schedule ──────────────────────────────────── */}
-            <section id="schedule" className="relative z-10 px-4 py-16 pb-24">
+            <section id="schedule" className="relative z-10 px-4 py-16">
               <motion.div
                 variants={sectionVariants}
                 initial="hidden"
@@ -269,7 +230,7 @@ export default function Home() {
                 initial="hidden"
                 whileInView="show"
                 viewport={{ once: true }}
-                className="mt-16 text-center"
+                className="mt-16 mb-8 text-center"
               >
                 <div className="w-16 h-16 mx-auto border border-primary/50 rounded-full flex items-center justify-center relative">
                   <div className="absolute inset-2 border border-primary/20 rounded-full border-dashed" />
