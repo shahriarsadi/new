@@ -10,6 +10,7 @@ import { t } from "@/translations";
 import videoSrc from "@assets/MOnday_Final_(Families)_1775226571539.mov";
 import bgVideoSrc from "@assets/Video_1775229611598.mp4";
 import cardImg from "@assets/image_1775230242536.png";
+import nasheedSrc from "@assets/YTDown.com_YouTube_Wedding-Muhammad-Al-Muqit-Nasheed-Lyrics_Me_1775247449002.mp3";
 
 const sectionVariants: Variants = {
   hidden: { opacity: 0, y: 40 },
@@ -23,6 +24,7 @@ export default function Home() {
   const [videoComplete, setVideoComplete] = useState(false);
   const [muted, setMuted] = useState(true);
   const videoRef = useRef<HTMLVideoElement>(null);
+  const audioRef = useRef<HTMLAudioElement>(null);
 
   const handleVideoEnd = () => setVideoComplete(true);
   const handleSkip = () => setVideoComplete(true);
@@ -31,6 +33,14 @@ export default function Home() {
     const timer = setTimeout(() => setVideoComplete(true), 4000);
     return () => clearTimeout(timer);
   }, []);
+
+  useEffect(() => {
+    if (videoComplete && audioRef.current) {
+      audioRef.current.volume = 0.75;
+      audioRef.current.loop = true;
+      audioRef.current.play().catch(() => {});
+    }
+  }, [videoComplete]);
 
   const toggleMute = (e: React.MouseEvent) => {
     e.stopPropagation();
@@ -43,6 +53,7 @@ export default function Home() {
 
   return (
     <div className="w-full bg-black">
+      <audio ref={audioRef} src={nasheedSrc} preload="auto" />
       <AnimatePresence mode="wait">
         {!videoComplete ? (
           <motion.div
