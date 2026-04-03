@@ -70,7 +70,7 @@ export function CountdownTimer() {
             </AnimatePresence>
             <div className="absolute top-1/2 left-0 right-0 h-[1px] bg-primary/30 -translate-y-1/2"></div>
           </div>
-          <span className="mt-3 text-xs tracking-widest uppercase text-primary/80 font-serif">
+          <span className="mt-3 text-[24px] tracking-widest uppercase text-primary/80 font-serif">
             {unit.label}
           </span>
         </div>

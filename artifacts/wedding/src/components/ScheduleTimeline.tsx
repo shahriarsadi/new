@@ -95,7 +95,7 @@ function TimelineRow({
       data-testid={`timeline-row-${index}`}
     >
       <div className="flex md:flex-col md:items-end md:flex-shrink-0 md:w-[42%] md:pr-5 md:pt-1 md:text-right items-center gap-3 md:gap-0 mb-1 md:mb-0 pl-10 md:pl-0">
-        <span className="text-sm md:text-base font-serif text-primary/80 leading-snug">
+        <span className="text-[24px] font-serif text-primary/80 leading-snug">
           {event.time}
         </span>
       </div>
@@ -108,10 +108,10 @@ function TimelineRow({
       </div>
 
       <div className="flex-1 md:pl-5 pb-0 pl-10 md:pb-6">
-        <p className="font-serif text-base md:text-lg text-primary font-semibold leading-snug mb-1">
+        <p className="font-serif text-[24px] text-primary font-semibold leading-snug mb-1">
           {event.title}
         </p>
-        <p className="text-sm md:text-base font-sans text-foreground/70 leading-relaxed">
+        <p className="text-[24px] font-sans text-foreground/70 leading-relaxed">
           {event.description}
         </p>
       </div>
@@ -137,12 +137,12 @@ export function ScheduleTimeline() {
       >
         <div className="flex items-center justify-center gap-4 mb-3">
           <div className="h-[1px] bg-primary/30 w-12 md:w-16" />
-          <p className="text-sm font-serif italic text-primary/70 tracking-wider uppercase">
+          <p className="text-[24px] font-serif italic text-primary/70 tracking-wider uppercase">
             Evening Schedule
           </p>
           <div className="h-[1px] bg-primary/30 w-12 md:w-16" />
         </div>
-        <h2 className="font-serif text-xl md:text-2xl text-primary text-center">
+        <h2 className="font-serif text-[24px] text-primary text-center">
           An Evening to Remember
         </h2>
       </motion.div>

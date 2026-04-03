@@ -171,7 +171,7 @@ export default function Home() {
               >
                 <div className="flex items-center justify-center gap-4 mb-8">
                   <div className="h-[1px] bg-primary/40 flex-1 max-w-[80px]" />
-                  <p className="text-primary/80 text-xs font-sans tracking-[0.3em] uppercase">The Venue</p>
+                  <p className="text-primary/80 text-[24px] font-sans tracking-[0.3em] uppercase">The Venue</p>
                   <div className="h-[1px] bg-primary/40 flex-1 max-w-[80px]" />
                 </div>
 
@@ -184,10 +184,10 @@ export default function Home() {
                   />
                 </div>
 
-                <h2 className="font-serif text-3xl md:text-4xl text-primary italic mb-2">
+                <h2 className="font-serif text-[24px] text-primary italic mb-2">
                   Leonard's Palazzo
                 </h2>
-                <p className="text-white/70 text-xs md:text-sm tracking-[0.18em] uppercase font-sans mb-8">
+                <p className="text-white/70 text-[24px] tracking-[0.18em] uppercase font-sans mb-8">
                   555 Northern Blvd · Great Neck, New York 11021
                 </p>
 
@@ -210,7 +210,7 @@ export default function Home() {
                   target="_blank"
                   rel="noopener noreferrer"
                   data-testid="directions-link"
-                  className="inline-flex items-center gap-2 border border-primary text-primary hover:bg-primary hover:text-black transition-all px-7 py-2.5 rounded-full text-xs font-sans tracking-[0.2em] uppercase font-semibold"
+                  className="inline-flex items-center gap-2 border border-primary text-primary hover:bg-primary hover:text-black transition-all px-7 py-2.5 rounded-full text-[24px] font-sans tracking-[0.2em] uppercase font-semibold"
                 >
                   Get Directions
                   <svg className="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -231,10 +231,10 @@ export default function Home() {
               >
                 <div className="flex items-center justify-center gap-4 mb-2">
                   <div className="h-[1px] bg-primary/40 flex-1 max-w-[80px]" />
-                  <p className="text-primary/80 text-xs font-sans tracking-[0.3em] uppercase">The Evening</p>
+                  <p className="text-primary/80 text-[24px] font-sans tracking-[0.3em] uppercase">The Evening</p>
                   <div className="h-[1px] bg-primary/40 flex-1 max-w-[80px]" />
                 </div>
-                <p className="text-white/50 text-xs font-sans italic mt-2">July 13, 2026 · Leonard's Palazzo</p>
+                <p className="text-white/50 text-[24px] font-sans italic mt-2">July 13, 2026 · Leonard's Palazzo</p>
               </motion.div>
 
               <ScheduleTimeline />
