@@ -73,8 +73,8 @@
   --popover-foreground: 45 80% 75%;
   --popover-border: 43 74% 55%;
 
-  --primary: 27 38% 54%; /* Warm bronze #b5855d */
-  --primary-foreground: 225 67% 18%; /* Navy on bronze */
+  --primary: 40 25% 95%; /* Warm ivory #f6f4f0 */
+  --primary-foreground: 225 67% 18%; /* Navy on ivory */
 
   --secondary: 225 50% 25%;
   --secondary-foreground: 45 80% 75%;
@@ -141,13 +141,13 @@
   --popover: 225 60% 22%;
   --popover-foreground: 45 80% 75%;
   --popover-border: 43 74% 55%;
-  --primary: 27 38% 54%;
+  --primary: 40 25% 95%;
   --primary-foreground: 225 67% 18%;
   --secondary: 225 50% 25%;
   --secondary-foreground: 45 80% 75%;
   --muted: 225 50% 25%;
   --muted-foreground: 45 60% 65%;
-  --accent: 27 38% 54%;
+  --accent: 40 25% 95%;
   --accent-foreground: 225 67% 18%;
   --destructive: 0 62.8% 30.6%;
   --destructive-foreground: 210 40% 98%;

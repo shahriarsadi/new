@@ -108,11 +108,8 @@ function TimelineRow({
       </div>
 
       <div className="flex-1 md:pl-5 pb-0 pl-10 md:pb-6">
-        <p className="font-serif text-[24px] text-primary font-semibold leading-snug mb-1">
+        <p className="font-serif text-[24px] text-primary font-semibold leading-snug">
           {event.title}
-        </p>
-        <p className="text-[12px] font-sans text-foreground/70 leading-relaxed">
-          {event.description}
         </p>
       </div>
     </motion.div>
