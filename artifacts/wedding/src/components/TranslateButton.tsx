@@ -7,9 +7,7 @@ export function TranslateButton() {
   const handleClick = () => {
     toggle();
     if (lang === "en") {
-      setTimeout(() => {
-        document.getElementById("countdown")?.scrollIntoView({ behavior: "smooth" });
-      }, 50);
+      document.getElementById("countdown")?.scrollIntoView({ behavior: "smooth" });
     }
   };
 
