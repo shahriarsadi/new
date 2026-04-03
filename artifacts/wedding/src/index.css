@@ -193,6 +193,14 @@
   animation: shimmer 3s linear infinite;
 }
 
+.cream-card {
+  --background: 38 40% 95%;
+  --foreground: 218 55% 18%;
+  --primary: 43 68% 33%;
+  --muted-foreground: 218 25% 42%;
+  --border: 43 68% 33%;
+}
+
 .arch-frame {
   position: relative;
   margin: 1rem;
