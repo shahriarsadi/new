@@ -172,9 +172,33 @@ export default function Home() {
                   <h2 className="font-serif text-2xl md:text-3xl text-primary italic mb-2">
                     Leonard's Palazzo
                   </h2>
-                  <p className="text-xs md:text-sm tracking-widest text-foreground/80 mb-8 max-w-xs mx-auto leading-relaxed">
+                  <p className="text-xs md:text-sm tracking-widest text-foreground/80 mb-4 max-w-xs mx-auto leading-relaxed">
                     555 NORTHERN BLVD, GREAT NECK, NEW YORK 11021
                   </p>
+
+                  <div className="w-full max-w-md mx-auto mb-4 rounded-lg overflow-hidden border-2 border-primary/60 shadow-[0_0_20px_rgba(201,168,76,0.2)]">
+                    <iframe
+                      title="Leonard's Palazzo location"
+                      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3017.8!2d-73.7327!3d40.7957!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c28082f8c6bb4b%3A0x6e0e6b1f5f9f7e2f!2s555%20Northern%20Blvd%2C%20Great%20Neck%2C%20NY%2011021!5e0!3m2!1sen!2sus!4v1680000000000!5m2!1sen!2sus"
+                      width="100%"
+                      height="220"
+                      style={{ border: 0 }}
+                      allowFullScreen
+                      loading="lazy"
+                      referrerPolicy="no-referrer-when-downgrade"
+                      data-testid="venue-map"
+                    />
+                  </div>
+
+                  <a
+                    href="https://maps.google.com/?q=555+Northern+Blvd,+Great+Neck,+NY+11021"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    data-testid="directions-link"
+                    className="inline-flex items-center gap-2 border border-primary text-primary hover:bg-primary hover:text-primary-foreground transition-all px-6 py-2 rounded-full text-sm font-serif tracking-widest uppercase mb-6"
+                  >
+                    Get Directions
+                  </a>
                 </motion.div>
 
                 {/* Countdown */}

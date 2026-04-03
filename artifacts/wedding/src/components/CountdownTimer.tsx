@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 
 export function CountdownTimer() {
-  const targetDate = new Date('2025-07-13T18:00:00-04:00').getTime();
+  const targetDate = new Date('2026-07-13T18:00:00-04:00').getTime();
 
   const calculateTimeLeft = () => {
     const now = new Date().getTime();
@@ -37,7 +37,7 @@ export function CountdownTimer() {
           The celebration has arrived!
         </p>
         <p className="text-foreground/70 text-sm tracking-widest text-center uppercase font-serif">
-          July 13, 2025 &mdash; A blessed day
+          July 13, 2026 &mdash; A blessed day
         </p>
       </div>
     );
