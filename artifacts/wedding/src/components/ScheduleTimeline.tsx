@@ -111,7 +111,7 @@ function TimelineRow({
         <p className="font-serif text-[24px] text-primary font-semibold leading-snug mb-1">
           {event.title}
         </p>
-        <p className="text-[24px] font-sans text-foreground/70 leading-relaxed">
+        <p className="text-[12px] font-sans text-foreground/70 leading-relaxed">
           {event.description}
         </p>
       </div>
