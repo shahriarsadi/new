@@ -54,8 +54,7 @@ export function CountdownTimer() {
     <div className="flex justify-center gap-4 my-8" data-testid="countdown-timer">
       {timeUnits.map((unit) => (
         <div key={unit.label} className="flex flex-col items-center">
-          <div className="relative w-16 h-20 md:w-20 md:h-24 bg-background border-2 border-primary rounded overflow-hidden flex items-center justify-center shadow-lg">
-            <div className="absolute inset-0 bg-primary/10"></div>
+          <div className="relative w-16 h-20 md:w-20 md:h-24 bg-[#09187b] border-2 border-primary rounded overflow-hidden flex items-center justify-center shadow-lg">
             <AnimatePresence mode="popLayout">
               <motion.span
                 key={unit.value}
@@ -63,14 +62,15 @@ export function CountdownTimer() {
                 animate={{ y: 0, opacity: 1 }}
                 exit={{ y: 20, opacity: 0 }}
                 transition={{ duration: 0.3 }}
-                className="text-3xl md:text-4xl font-serif text-primary"
+                className="font-serif text-primary"
+                style={{ fontSize: '24px' }}
               >
                 {unit.value.toString().padStart(2, '0')}
               </motion.span>
             </AnimatePresence>
             <div className="absolute top-1/2 left-0 right-0 h-[1px] bg-primary/30 -translate-y-1/2"></div>
           </div>
-          <span className="mt-3 text-xs tracking-widest uppercase text-foreground/80 font-serif">
+          <span className="mt-3 text-xs tracking-widest uppercase text-primary/80 font-serif">
             {unit.label}
           </span>
         </div>

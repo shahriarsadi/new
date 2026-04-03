@@ -1,4 +1,5 @@
 @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,400&display=swap');
+@import url('https://fonts.cdnfonts.com/css/recoleta');
 @import "tailwindcss";
 @import "tw-animate-css";
 @plugin "@tailwindcss/typography";
@@ -72,8 +73,8 @@
   --popover-foreground: 45 80% 75%;
   --popover-border: 43 74% 55%;
 
-  --primary: 43 74% 55%; /* Rich gold */
-  --primary-foreground: 225 67% 18%; /* Navy on gold */
+  --primary: 27 38% 54%; /* Warm bronze #b5855d */
+  --primary-foreground: 225 67% 18%; /* Navy on bronze */
 
   --secondary: 225 50% 25%;
   --secondary-foreground: 45 80% 75%;
@@ -91,7 +92,7 @@
   --ring: 43 74% 55%;
 
   --app-font-sans: 'Cormorant Garamond', serif;
-  --app-font-serif: 'Playfair Display', serif;
+  --app-font-serif: 'Recoleta', 'Playfair Display', serif;
   --app-font-mono: Menlo, monospace;
   --radius: .5rem;
 
@@ -140,13 +141,13 @@
   --popover: 225 60% 22%;
   --popover-foreground: 45 80% 75%;
   --popover-border: 43 74% 55%;
-  --primary: 43 74% 55%;
+  --primary: 27 38% 54%;
   --primary-foreground: 225 67% 18%;
   --secondary: 225 50% 25%;
   --secondary-foreground: 45 80% 75%;
   --muted: 225 50% 25%;
   --muted-foreground: 45 60% 65%;
-  --accent: 43 74% 55%;
+  --accent: 27 38% 54%;
   --accent-foreground: 225 67% 18%;
   --destructive: 0 62.8% 30.6%;
   --destructive-foreground: 210 40% 98%;
