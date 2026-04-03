@@ -47,12 +47,12 @@ function TimelineRow({
         className="hidden md:flex flex-col items-center flex-shrink-0 relative z-10"
         style={{ width: "1.5rem" }}
       >
-        <div className="w-3 h-3 rounded-full border-2 flex-shrink-0 mt-[2px]" style={{ borderColor: '#b5855d', backgroundColor: '#09187b' }} />
+        <div className="w-3 h-3 rounded-full border-2 flex-shrink-0 mt-[2px]" style={{ borderColor: '#f6f4f0', backgroundColor: '#09187b' }} />
       </div>
 
       {/* Title — ivory, semibold */}
       <div className="flex-1 md:pl-5 pb-0 pl-10 md:pb-6">
-        <p className="font-serif text-[24px] font-semibold leading-snug" style={{ color: '#b5855d' }}>
+        <p className="font-serif text-[24px] font-semibold leading-snug" style={{ color: '#f6f4f0' }}>
           {event.title}
         </p>
       </div>
@@ -75,14 +75,14 @@ export function ScheduleTimeline() {
       >
         {/* "Evening Schedule" label — bronze */}
         <div className="flex items-center justify-center gap-4 mb-3">
-          <div className="h-[1px] w-12 md:w-16" style={{ backgroundColor: '#b5855d', opacity: 0.4 }} />
+          <div className="h-[1px] w-12 md:w-16" style={{ backgroundColor: '#f6f4f0', opacity: 0.4 }} />
           <p className="text-[24px] font-serif italic font-medium tracking-wider uppercase text-primary">
             Evening Schedule
           </p>
-          <div className="h-[1px] w-12 md:w-16" style={{ backgroundColor: '#b5855d', opacity: 0.4 }} />
+          <div className="h-[1px] w-12 md:w-16" style={{ backgroundColor: '#f6f4f0', opacity: 0.4 }} />
         </div>
         {/* "An Evening to Remember" — ivory, semibold */}
-        <h2 className="font-serif text-[24px] font-semibold text-center" style={{ color: '#b5855d' }}>
+        <h2 className="font-serif text-[24px] font-semibold text-center" style={{ color: '#f6f4f0' }}>
           An Evening to Remember
         </h2>
       </motion.div>
@@ -91,7 +91,7 @@ export function ScheduleTimeline() {
         {/* Vertical connector line — bronze */}
         <div
           className="hidden md:block absolute top-0 bottom-0 z-0"
-          style={{ width: "1px", left: "calc(42% + 0.75rem)", backgroundColor: '#b5855d', opacity: 0.35 }}
+          style={{ width: "1px", left: "calc(42% + 0.75rem)", backgroundColor: '#f6f4f0', opacity: 0.35 }}
           aria-hidden="true"
         />
         {events.map((event, index) => (

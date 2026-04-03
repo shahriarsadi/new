@@ -73,8 +73,8 @@
   --popover-foreground: 45 80% 75%;
   --popover-border: 43 74% 55%;
 
-  --primary: 40 25% 95%; /* Warm ivory #f6f4f0 */
-  --primary-foreground: 225 67% 18%; /* Navy on ivory */
+  --primary: 27 37% 54%; /* Bronze gold #b5855d */
+  --primary-foreground: 225 67% 18%; /* Navy on bronze */
 
   --secondary: 225 50% 25%;
   --secondary-foreground: 45 80% 75%;
@@ -141,7 +141,7 @@
   --popover: 225 60% 22%;
   --popover-foreground: 45 80% 75%;
   --popover-border: 43 74% 55%;
-  --primary: 40 25% 95%;
+  --primary: 27 37% 54%;
   --primary-foreground: 225 67% 18%;
   --secondary: 225 50% 25%;
   --secondary-foreground: 45 80% 75%;

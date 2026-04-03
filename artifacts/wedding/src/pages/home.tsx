@@ -183,7 +183,7 @@ export default function Home() {
                   />
                 </div>
 
-                <h2 className="font-serif text-[24px] italic font-semibold mb-2" style={{ color: '#b5855d' }}>
+                <h2 className="font-serif text-[24px] italic font-semibold mb-2" style={{ color: '#f6f4f0' }}>
                   Leonard's Palazzo
                 </h2>
                 <p className="text-[24px] tracking-[0.18em] uppercase font-sans font-medium mb-8 text-primary">
@@ -210,7 +210,7 @@ export default function Home() {
                   rel="noopener noreferrer"
                   data-testid="directions-link"
                   className="inline-flex items-center gap-2 border-2 text-[24px] font-sans tracking-[0.2em] uppercase font-semibold hover:opacity-80 transition-all px-7 py-2.5 rounded-full"
-                  style={{ borderColor: '#b5855d', color: '#b5855d' }}
+                  style={{ borderColor: '#f6f4f0', color: '#f6f4f0' }}
                 >
                   Get Directions
                   <svg className="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
