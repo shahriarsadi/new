@@ -208,7 +208,7 @@ export default function Home() {
                 <h2 className="font-serif text-[24px] italic font-semibold mb-2" style={{ color: '#f6f4f0' }}>
                   {T.venueName}
                 </h2>
-                <p className="text-[24px] tracking-[0.18em] uppercase font-sans font-semibold mb-8 text-primary">
+                <p className="text-[18px] tracking-[0.18em] uppercase font-sans font-semibold mb-8 text-primary">
                   {T.venueAddress}
                 </p>
 
