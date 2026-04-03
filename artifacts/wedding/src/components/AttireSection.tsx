@@ -13,6 +13,7 @@ const menItems: AttireItem[] = [
   { label: "Tan Suit",      color: "#C4A878" },
   { label: "White Shirt",   color: "#FFFFFF",  border: "rgba(180,160,120,0.5)" },
   { label: "Lavender Tie",  color: "#C9AEE0" },
+  { label: "Brown Shoes",   color: "#7B4F2E" },
 ];
 
 const womenItems: AttireItem[] = [
@@ -106,13 +107,10 @@ export function AttireSection() {
           <div className="flex items-center justify-center gap-4 mb-2">
             <div className="h-[1px] bg-primary/40 flex-1 max-w-[80px]" />
             <p className="text-[24px] font-sans font-semibold tracking-[0.3em] uppercase text-primary">
-              Attire
+              Groom Side Attire
             </p>
             <div className="h-[1px] bg-primary/40 flex-1 max-w-[80px]" />
           </div>
-          <h2 className="font-serif text-[24px] font-semibold" style={{ color: "#f6f4f0" }}>
-            Groom Side Attire
-          </h2>
         </motion.div>
 
         {/* Two columns */}
