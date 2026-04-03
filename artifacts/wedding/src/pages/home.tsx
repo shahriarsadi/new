@@ -230,7 +230,7 @@ export default function Home() {
                 initial="hidden"
                 whileInView="show"
                 viewport={{ once: true }}
-                className="mt-16 mb-8 text-center"
+                className="mt-16 text-center"
               >
                 <div className="w-16 h-16 mx-auto border border-primary/50 rounded-full flex items-center justify-center relative">
                   <div className="absolute inset-2 border border-primary/20 rounded-full border-dashed" />
