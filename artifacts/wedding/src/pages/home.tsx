@@ -23,15 +23,24 @@ export default function Home() {
 
   const [videoComplete, setVideoComplete] = useState(false);
   const [muted, setMuted] = useState(true);
+  const [audioMuted, setAudioMuted] = useState(false);
   const videoRef = useRef<HTMLVideoElement>(null);
   const audioRef = useRef<HTMLAudioElement>(null);
 
   const startBgAudio = () => {
     const audio = audioRef.current;
     if (!audio) return;
-    audio.volume = 0.75;
+    audio.volume = 0.5;
     audio.loop = true;
     audio.play().catch(() => {});
+  };
+
+  const toggleAudioMute = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    const audio = audioRef.current;
+    if (!audio) return;
+    audio.muted = !audio.muted;
+    setAudioMuted(audio.muted);
   };
 
   const handleVideoEnd = () => { setVideoComplete(true); startBgAudio(); };
@@ -111,6 +120,17 @@ export default function Home() {
             />
             {/* Dark overlay so text sections are always readable */}
             <div className="fixed inset-0 z-[1] bg-black/50 pointer-events-none" />
+
+            {/* Persistent mute/unmute button */}
+            <div className="fixed top-8 right-8 z-[60]">
+              <button
+                onClick={toggleAudioMute}
+                className="text-primary border border-primary/50 px-4 py-2 rounded-full backdrop-blur-sm transition-all text-sm font-serif"
+                style={{ backgroundColor: 'rgba(246,244,240,0.9)' }}
+              >
+                {audioMuted ? T.unmute : T.mute}
+              </button>
+            </div>
 
             {/* ─── SECTION 1: Card Hero ─────────────────────────────────── */}
             <section className="relative z-10 h-[100dvh] overflow-hidden">
