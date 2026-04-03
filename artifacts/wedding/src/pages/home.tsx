@@ -1,4 +1,4 @@
-import { useState, useRef } from "react";
+import { useState, useRef, useEffect } from "react";
 import { motion, AnimatePresence, type Variants } from "framer-motion";
 import { CountdownTimer } from "@/components/CountdownTimer";
 import { ScheduleTimeline } from "@/components/ScheduleTimeline";
@@ -19,6 +19,12 @@ export default function Home() {
 
   const handleVideoEnd = () => setVideoComplete(true);
   const handleSkip = () => setVideoComplete(true);
+
+  useEffect(() => {
+    const timer = setTimeout(() => setVideoComplete(true), 4000);
+    return () => clearTimeout(timer);
+  }, []);
+
   const toggleMute = (e: React.MouseEvent) => {
     e.stopPropagation();
     setMuted(!muted);
