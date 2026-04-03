@@ -153,7 +153,7 @@ export default function Home() {
               >
                 <div className="flex items-center justify-center gap-4 mb-8">
                   <div className="h-[1px] bg-primary/40 flex-1 max-w-[80px]" />
-                  <p className="text-primary/80 text-[24px] font-sans tracking-[0.3em] uppercase">The Day Approaches</p>
+                  <p className="text-[24px] font-sans font-medium tracking-[0.3em] uppercase" style={{ color: '#b5855d' }}>The Day Approaches</p>
                   <div className="h-[1px] bg-primary/40 flex-1 max-w-[80px]" />
                 </div>
                 <CountdownTimer />
@@ -171,7 +171,7 @@ export default function Home() {
               >
                 <div className="flex items-center justify-center gap-4 mb-8">
                   <div className="h-[1px] bg-primary/40 flex-1 max-w-[80px]" />
-                  <p className="text-primary/80 text-[24px] font-sans tracking-[0.3em] uppercase">The Venue</p>
+                  <p className="text-[24px] font-sans font-medium tracking-[0.3em] uppercase" style={{ color: '#b5855d' }}>The Venue</p>
                   <div className="h-[1px] bg-primary/40 flex-1 max-w-[80px]" />
                 </div>
 
@@ -184,10 +184,10 @@ export default function Home() {
                   />
                 </div>
 
-                <h2 className="font-serif text-[24px] text-primary italic mb-2">
+                <h2 className="font-serif text-[24px] text-primary italic font-semibold mb-2">
                   Leonard's Palazzo
                 </h2>
-                <p className="text-white/70 text-[24px] tracking-[0.18em] uppercase font-sans mb-8">
+                <p className="text-[24px] tracking-[0.18em] uppercase font-sans font-medium mb-8" style={{ color: '#b5855d' }}>
                   555 Northern Blvd · Great Neck, New York 11021
                 </p>
 
@@ -210,7 +210,8 @@ export default function Home() {
                   target="_blank"
                   rel="noopener noreferrer"
                   data-testid="directions-link"
-                  className="inline-flex items-center gap-2 border border-primary text-primary hover:bg-primary hover:text-black transition-all px-7 py-2.5 rounded-full text-[24px] font-sans tracking-[0.2em] uppercase font-semibold"
+                  className="inline-flex items-center gap-2 border-2 text-[24px] font-sans tracking-[0.2em] uppercase font-semibold hover:opacity-80 transition-all px-7 py-2.5 rounded-full"
+                  style={{ borderColor: '#b5855d', color: '#b5855d' }}
                 >
                   Get Directions
                   <svg className="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -231,10 +232,10 @@ export default function Home() {
               >
                 <div className="flex items-center justify-center gap-4 mb-2">
                   <div className="h-[1px] bg-primary/40 flex-1 max-w-[80px]" />
-                  <p className="text-primary/80 text-[24px] font-sans tracking-[0.3em] uppercase">The Evening</p>
+                  <p className="text-[24px] font-sans font-medium tracking-[0.3em] uppercase" style={{ color: '#b5855d' }}>The Evening</p>
                   <div className="h-[1px] bg-primary/40 flex-1 max-w-[80px]" />
                 </div>
-                <p className="text-white/50 text-[24px] font-sans italic mt-2">July 13, 2026 · Leonard's Palazzo</p>
+                <p className="text-[24px] font-sans italic font-medium mt-2" style={{ color: '#b5855d', opacity: 0.8 }}>July 13, 2026 · Leonard's Palazzo</p>
               </motion.div>
 
               <ScheduleTimeline />
