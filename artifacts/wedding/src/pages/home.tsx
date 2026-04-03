@@ -38,7 +38,7 @@ export default function Home() {
   const handleSkip = () => { setVideoComplete(true); startBgAudio(); };
 
   useEffect(() => {
-    const timer = setTimeout(() => setVideoComplete(true), 4000);
+    const timer = setTimeout(() => { setVideoComplete(true); startBgAudio(); }, 4000);
     return () => clearTimeout(timer);
   }, []);
 
