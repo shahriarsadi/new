@@ -11,7 +11,7 @@ interface AttireItem {
 
 const menItems: AttireItem[] = [
   { label: "Tan Suit",      color: "#C4A878" },
-  { label: "White Shirt",   color: "#F8F6F2", border: "rgba(180,160,120,0.5)" },
+  { label: "White Shirt",   color: "#FFFFFF",  border: "rgba(180,160,120,0.5)" },
   { label: "Lavender Tie",  color: "#C9AEE0" },
 ];
 
