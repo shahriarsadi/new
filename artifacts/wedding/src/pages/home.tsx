@@ -153,7 +153,7 @@ export default function Home() {
               >
                 <div className="flex items-center justify-center gap-4 mb-8">
                   <div className="h-[1px] bg-primary/40 flex-1 max-w-[80px]" />
-                  <p className="text-[24px] font-sans font-medium tracking-[0.3em] uppercase" style={{ color: '#b5855d' }}>The Day Approaches</p>
+                  <p className="text-[24px] font-sans font-medium tracking-[0.3em] uppercase text-primary">The Day Approaches</p>
                   <div className="h-[1px] bg-primary/40 flex-1 max-w-[80px]" />
                 </div>
                 <CountdownTimer />
@@ -171,7 +171,7 @@ export default function Home() {
               >
                 <div className="flex items-center justify-center gap-4 mb-8">
                   <div className="h-[1px] bg-primary/40 flex-1 max-w-[80px]" />
-                  <p className="text-[24px] font-sans font-medium tracking-[0.3em] uppercase" style={{ color: '#b5855d' }}>The Venue</p>
+                  <p className="text-[24px] font-sans font-medium tracking-[0.3em] uppercase text-primary">The Venue</p>
                   <div className="h-[1px] bg-primary/40 flex-1 max-w-[80px]" />
                 </div>
 
@@ -184,10 +184,10 @@ export default function Home() {
                   />
                 </div>
 
-                <h2 className="font-serif text-[24px] text-primary italic font-semibold mb-2">
+                <h2 className="font-serif text-[24px] italic font-semibold mb-2" style={{ color: '#b5855d' }}>
                   Leonard's Palazzo
                 </h2>
-                <p className="text-[24px] tracking-[0.18em] uppercase font-sans font-medium mb-8" style={{ color: '#b5855d' }}>
+                <p className="text-[24px] tracking-[0.18em] uppercase font-sans font-medium mb-8 text-primary">
                   555 Northern Blvd · Great Neck, New York 11021
                 </p>
 
@@ -232,10 +232,10 @@ export default function Home() {
               >
                 <div className="flex items-center justify-center gap-4 mb-2">
                   <div className="h-[1px] bg-primary/40 flex-1 max-w-[80px]" />
-                  <p className="text-[24px] font-sans font-medium tracking-[0.3em] uppercase" style={{ color: '#b5855d' }}>The Evening</p>
+                  <p className="text-[24px] font-sans font-medium tracking-[0.3em] uppercase text-primary">The Evening</p>
                   <div className="h-[1px] bg-primary/40 flex-1 max-w-[80px]" />
                 </div>
-                <p className="text-[24px] font-sans italic font-medium mt-2" style={{ color: '#b5855d', opacity: 0.8 }}>July 13, 2026 · Leonard's Palazzo</p>
+                <p className="text-[24px] font-sans italic font-medium mt-2 text-primary/80">July 13, 2026 · Leonard's Palazzo</p>
               </motion.div>
 
               <ScheduleTimeline />

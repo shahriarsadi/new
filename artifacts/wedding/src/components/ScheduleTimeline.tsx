@@ -37,7 +37,7 @@ function TimelineRow({
     >
       {/* Time — bronze, medium weight */}
       <div className="flex md:flex-col md:items-end md:flex-shrink-0 md:w-[42%] md:pr-5 md:pt-1 md:text-right items-center gap-3 md:gap-0 mb-1 md:mb-0 pl-10 md:pl-0">
-        <span className="text-[24px] font-serif font-medium leading-snug" style={{ color: '#b5855d' }}>
+        <span className="text-[24px] font-serif font-medium leading-snug text-primary">
           {event.time}
         </span>
       </div>
@@ -52,7 +52,7 @@ function TimelineRow({
 
       {/* Title — ivory, semibold */}
       <div className="flex-1 md:pl-5 pb-0 pl-10 md:pb-6">
-        <p className="font-serif text-[24px] font-semibold leading-snug text-primary">
+        <p className="font-serif text-[24px] font-semibold leading-snug" style={{ color: '#b5855d' }}>
           {event.title}
         </p>
       </div>
@@ -76,13 +76,13 @@ export function ScheduleTimeline() {
         {/* "Evening Schedule" label — bronze */}
         <div className="flex items-center justify-center gap-4 mb-3">
           <div className="h-[1px] w-12 md:w-16" style={{ backgroundColor: '#b5855d', opacity: 0.4 }} />
-          <p className="text-[24px] font-serif italic font-medium tracking-wider uppercase" style={{ color: '#b5855d' }}>
+          <p className="text-[24px] font-serif italic font-medium tracking-wider uppercase text-primary">
             Evening Schedule
           </p>
           <div className="h-[1px] w-12 md:w-16" style={{ backgroundColor: '#b5855d', opacity: 0.4 }} />
         </div>
         {/* "An Evening to Remember" — ivory, semibold */}
-        <h2 className="font-serif text-[24px] font-semibold text-primary text-center">
+        <h2 className="font-serif text-[24px] font-semibold text-center" style={{ color: '#b5855d' }}>
           An Evening to Remember
         </h2>
       </motion.div>

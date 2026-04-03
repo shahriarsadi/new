@@ -63,8 +63,8 @@ export function CountdownTimer() {
                 animate={{ y: 0, opacity: 1 }}
                 exit={{ y: 20, opacity: 0 }}
                 transition={{ duration: 0.3 }}
-                className="font-serif font-semibold text-primary"
-                style={{ fontSize: '24px' }}
+                className="font-serif font-semibold"
+                style={{ fontSize: '24px', color: '#b5855d' }}
               >
                 {unit.value.toString().padStart(2, '0')}
               </motion.span>
@@ -72,7 +72,7 @@ export function CountdownTimer() {
             <div className="absolute top-1/2 left-0 right-0 h-[1px] bg-[#b5855d]/30 -translate-y-1/2" />
           </div>
           {/* Label: bronze, medium weight */}
-          <span className="mt-3 text-[12px] tracking-widest uppercase font-serif font-medium" style={{ color: '#b5855d' }}>
+          <span className="mt-3 text-[12px] tracking-widest uppercase font-serif font-medium text-primary">
             {unit.label}
           </span>
         </div>
