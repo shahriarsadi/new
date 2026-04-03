@@ -4,6 +4,8 @@ import { CountdownTimer } from "@/components/CountdownTimer";
 import { ScheduleTimeline } from "@/components/ScheduleTimeline";
 import { AttireSection } from "@/components/AttireSection";
 import { QuickNav } from "@/components/QuickNav";
+import { useLanguage } from "@/context/LanguageContext";
+import { t } from "@/translations";
 
 import videoSrc from "@assets/MOnday_Final_(Families)_1775226571539.mov";
 import bgVideoSrc from "@assets/Video_1775229611598.mp4";
@@ -15,6 +17,9 @@ const sectionVariants: Variants = {
 };
 
 export default function Home() {
+  const { lang } = useLanguage();
+  const T = t[lang];
+
   const [videoComplete, setVideoComplete] = useState(false);
   const [muted, setMuted] = useState(true);
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -62,7 +67,7 @@ export default function Home() {
                 onClick={toggleMute}
                 className="bg-black/40 hover:bg-black/60 text-primary border border-primary/50 px-4 py-2 rounded-full backdrop-blur-sm transition-all text-sm font-serif"
               >
-                {muted ? "Unmute" : "Mute"}
+                {muted ? T.unmute : T.mute}
               </button>
             </div>
             <div className="absolute bottom-12 right-8 z-50">
@@ -71,7 +76,7 @@ export default function Home() {
                 data-testid="skip-button"
                 className="bg-primary/10 hover:bg-primary/20 text-primary border border-primary px-8 py-3 rounded-full backdrop-blur-md transition-all uppercase tracking-widest text-sm font-serif hover:scale-105 active:scale-95 shadow-[0_0_15px_rgba(201,168,76,0.3)]"
               >
-                Enter
+                {T.enter}
               </button>
             </div>
           </motion.div>
@@ -112,7 +117,7 @@ export default function Home() {
                 />
               </motion.div>
 
-              {/* Scroll cue — prominent glowing ring */}
+              {/* Scroll cue */}
               <motion.button
                 onClick={() => scrollTo("countdown")}
                 initial={{ opacity: 0 }}
@@ -121,30 +126,24 @@ export default function Home() {
                 className="absolute bottom-8 right-8 z-20 flex flex-col items-end gap-3 cursor-pointer"
                 aria-label="Scroll to details"
               >
-                {/* "Scroll" label */}
                 <motion.span
                   className="text-[11px] tracking-[0.5em] uppercase font-serif text-primary"
                   animate={{ opacity: [0.5, 1, 0.5] }}
                   transition={{ duration: 2.5, repeat: Infinity, ease: "easeInOut" }}
                 >
-                  Scroll
+                  {T.scroll}
                 </motion.span>
-
-                {/* Ring + bouncing chevron */}
                 <div className="relative flex items-center justify-center w-14 h-14">
-                  {/* Outer pulse ring */}
                   <motion.div
                     className="absolute inset-0 rounded-full border border-primary"
                     animate={{ scale: [1, 1.6], opacity: [0.6, 0] }}
                     transition={{ duration: 2, repeat: Infinity, ease: "easeOut" }}
                   />
-                  {/* Second staggered pulse */}
                   <motion.div
                     className="absolute inset-0 rounded-full border border-primary"
                     animate={{ scale: [1, 1.6], opacity: [0.6, 0] }}
                     transition={{ duration: 2, repeat: Infinity, ease: "easeOut", delay: 0.7 }}
                   />
-                  {/* Inner filled circle */}
                   <div
                     className="w-11 h-11 rounded-full flex items-center justify-center backdrop-blur-sm shadow-lg"
                     style={{ background: 'rgba(181,133,93,0.15)', border: '1.5px solid #b5855d' }}
@@ -172,7 +171,7 @@ export default function Home() {
               >
                 <div className="flex items-center justify-center gap-4 mb-8">
                   <div className="h-[1px] bg-primary/40 flex-1 max-w-[80px]" />
-                  <p className="text-[24px] font-sans font-bold tracking-[0.3em] uppercase text-primary">The Day Approaches</p>
+                  <p className="text-[24px] font-sans font-bold tracking-[0.3em] uppercase text-primary">{T.theDayApproaches}</p>
                   <div className="h-[1px] bg-primary/40 flex-1 max-w-[80px]" />
                 </div>
                 <CountdownTimer />
@@ -193,7 +192,7 @@ export default function Home() {
               >
                 <div className="flex items-center justify-center gap-4 mb-8">
                   <div className="h-[1px] bg-primary/40 flex-1 max-w-[80px]" />
-                  <p className="text-[24px] font-sans font-semibold tracking-[0.3em] uppercase text-primary">The Venue</p>
+                  <p className="text-[24px] font-sans font-semibold tracking-[0.3em] uppercase text-primary">{T.theVenue}</p>
                   <div className="h-[1px] bg-primary/40 flex-1 max-w-[80px]" />
                 </div>
 
@@ -207,10 +206,10 @@ export default function Home() {
                 </div>
 
                 <h2 className="font-serif text-[24px] italic font-semibold mb-2" style={{ color: '#f6f4f0' }}>
-                  Leonard's Palazzo
+                  {T.venueName}
                 </h2>
                 <p className="text-[24px] tracking-[0.18em] uppercase font-sans font-semibold mb-8 text-primary">
-                  555 Northern Blvd · Great Neck, New York 11021
+                  {T.venueAddress}
                 </p>
 
                 <div className="w-full mx-auto mb-6 rounded-lg overflow-hidden border border-primary/30 shadow-[0_0_30px_rgba(0,0,0,0.6)]">
@@ -235,7 +234,7 @@ export default function Home() {
                   className="inline-flex items-center gap-2 border-2 text-[24px] font-sans tracking-[0.2em] uppercase font-semibold hover:opacity-80 transition-all px-7 py-2.5 rounded-full"
                   style={{ borderColor: '#f6f4f0', color: '#f6f4f0' }}
                 >
-                  Get Directions
+                  {T.getDirections}
                   <svg className="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 5l7 7m0 0l-7 7m7-7H3" />
                   </svg>
@@ -257,10 +256,10 @@ export default function Home() {
               >
                 <div className="flex items-center justify-center gap-4 mb-2">
                   <div className="h-[1px] bg-primary/40 flex-1 max-w-[80px]" />
-                  <p className="text-[24px] font-sans font-semibold tracking-[0.3em] uppercase text-primary">The Evening</p>
+                  <p className="text-[24px] font-sans font-semibold tracking-[0.3em] uppercase text-primary">{T.theEvening}</p>
                   <div className="h-[1px] bg-primary/40 flex-1 max-w-[80px]" />
                 </div>
-                <p className="text-[24px] font-sans italic font-semibold mt-2 text-primary/80">July 13, 2026 · Leonard's Palazzo</p>
+                <p className="text-[24px] font-sans italic font-semibold mt-2 text-primary/80">{T.eveningDate}</p>
               </motion.div>
 
               <ScheduleTimeline />
