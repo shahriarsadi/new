@@ -8,23 +8,16 @@ export function CountdownTimer() {
     const now = new Date().getTime();
     const difference = targetDate - now;
 
-    let timeLeft = {
-      days: 0,
-      hours: 0,
-      minutes: 0,
-      seconds: 0,
-    };
-
-    if (difference > 0) {
-      timeLeft = {
-        days: Math.floor(difference / (1000 * 60 * 60 * 24)),
-        hours: Math.floor((difference / (1000 * 60 * 60)) % 24),
-        minutes: Math.floor((difference / 1000 / 60) % 60),
-        seconds: Math.floor((difference / 1000) % 60),
-      };
+    if (difference <= 0) {
+      return null;
     }
 
-    return timeLeft;
+    return {
+      days: Math.floor(difference / (1000 * 60 * 60 * 24)),
+      hours: Math.floor((difference / (1000 * 60 * 60)) % 24),
+      minutes: Math.floor((difference / 1000 / 60) % 60),
+      seconds: Math.floor((difference / 1000) % 60),
+    };
   };
 
   const [timeLeft, setTimeLeft] = useState(calculateTimeLeft());
@@ -37,6 +30,19 @@ export function CountdownTimer() {
     return () => clearInterval(timer);
   }, []);
 
+  if (!timeLeft) {
+    return (
+      <div className="flex flex-col items-center gap-4 my-8" data-testid="countdown-timer">
+        <p className="font-serif text-primary text-xl md:text-2xl italic text-center">
+          The celebration has arrived!
+        </p>
+        <p className="text-foreground/70 text-sm tracking-widest text-center uppercase font-serif">
+          July 13, 2025 &mdash; A blessed day
+        </p>
+      </div>
+    );
+  }
+
   const timeUnits = [
     { label: 'Days', value: timeLeft.days },
     { label: 'Hours', value: timeLeft.hours },
@@ -46,7 +52,7 @@ export function CountdownTimer() {
 
   return (
     <div className="flex justify-center gap-4 my-8" data-testid="countdown-timer">
-      {timeUnits.map((unit, index) => (
+      {timeUnits.map((unit) => (
         <div key={unit.label} className="flex flex-col items-center">
           <div className="relative w-16 h-20 md:w-20 md:h-24 bg-background border-2 border-primary rounded overflow-hidden flex items-center justify-center shadow-lg">
             <div className="absolute inset-0 bg-primary/10"></div>
@@ -62,7 +68,6 @@ export function CountdownTimer() {
                 {unit.value.toString().padStart(2, '0')}
               </motion.span>
             </AnimatePresence>
-            {/* Horizontal line effect in middle of flip box */}
             <div className="absolute top-1/2 left-0 right-0 h-[1px] bg-primary/30 -translate-y-1/2"></div>
           </div>
           <span className="mt-3 text-xs tracking-widest uppercase text-foreground/80 font-serif">
