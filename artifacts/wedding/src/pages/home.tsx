@@ -153,7 +153,7 @@ export default function Home() {
               >
                 <div className="flex items-center justify-center gap-4 mb-8">
                   <div className="h-[1px] bg-primary/40 flex-1 max-w-[80px]" />
-                  <p className="text-primary/80 text-xs font-sans tracking-[0.3em] uppercase">The Day Approaches</p>
+                  <p className="text-primary/80 text-[24px] font-sans tracking-[0.3em] uppercase">The Day Approaches</p>
                   <div className="h-[1px] bg-primary/40 flex-1 max-w-[80px]" />
                 </div>
                 <CountdownTimer />
