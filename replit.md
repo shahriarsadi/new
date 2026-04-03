@@ -4,6 +4,24 @@
 
 pnpm workspace monorepo using TypeScript. Each package manages its own dependencies.
 
+## Artifacts
+
+### Wedding Invitation Website (`artifacts/wedding`)
+- **Route**: `/` (root)
+- **Type**: React + Vite, presentation-first, no backend
+- **Purpose**: Digital wedding invitation for Shahriar Sadi & Rida Hannan
+- **Features**:
+  - Fullscreen video intro (`.mov`) with Enter/Skip button and Unmute toggle
+  - Animated transition to Islamic-aesthetic invitation page
+  - Navy blue (#1a237e range) + rich gold (#c9a84c range) color scheme
+  - Playfair Display & Cormorant Garamond Google Fonts
+  - Islamic geometric SVG pattern background
+  - Mughal arch frame around invitation content
+  - Full wedding details: families, names, date, venue, RSVP
+  - Live countdown timer to July 13, 2025 6 PM EST
+  - SR monogram, gold shimmer text animation
+  - Framer Motion staggered entrance animations
+
 ## Stack
 
 - **Monorepo tool**: pnpm workspaces
