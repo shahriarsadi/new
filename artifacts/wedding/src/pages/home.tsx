@@ -182,7 +182,7 @@ export default function Home() {
               >
                 <div className="flex items-center justify-center gap-4 mb-8">
                   <div className="h-[1px] bg-primary/40 flex-1 max-w-[80px]" />
-                  <p className="text-[24px] font-sans font-medium tracking-[0.3em] uppercase text-primary">The Venue</p>
+                  <p className="text-[24px] font-sans font-semibold tracking-[0.3em] uppercase text-primary">The Venue</p>
                   <div className="h-[1px] bg-primary/40 flex-1 max-w-[80px]" />
                 </div>
 
@@ -198,7 +198,7 @@ export default function Home() {
                 <h2 className="font-serif text-[24px] italic font-semibold mb-2" style={{ color: '#f6f4f0' }}>
                   Leonard's Palazzo
                 </h2>
-                <p className="text-[24px] tracking-[0.18em] uppercase font-sans font-medium mb-8 text-primary">
+                <p className="text-[24px] tracking-[0.18em] uppercase font-sans font-semibold mb-8 text-primary">
                   555 Northern Blvd · Great Neck, New York 11021
                 </p>
 
@@ -243,10 +243,10 @@ export default function Home() {
               >
                 <div className="flex items-center justify-center gap-4 mb-2">
                   <div className="h-[1px] bg-primary/40 flex-1 max-w-[80px]" />
-                  <p className="text-[24px] font-sans font-medium tracking-[0.3em] uppercase text-primary">The Evening</p>
+                  <p className="text-[24px] font-sans font-semibold tracking-[0.3em] uppercase text-primary">The Evening</p>
                   <div className="h-[1px] bg-primary/40 flex-1 max-w-[80px]" />
                 </div>
-                <p className="text-[24px] font-sans italic font-medium mt-2 text-primary/80">July 13, 2026 · Leonard's Palazzo</p>
+                <p className="text-[24px] font-sans italic font-semibold mt-2 text-primary/80">July 13, 2026 · Leonard's Palazzo</p>
               </motion.div>
 
               <ScheduleTimeline />

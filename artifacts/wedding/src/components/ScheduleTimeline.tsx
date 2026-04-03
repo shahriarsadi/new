@@ -37,7 +37,7 @@ function TimelineRow({
     >
       {/* Time — bronze, medium weight */}
       <div className="flex md:flex-col md:items-end md:flex-shrink-0 md:w-[42%] md:pr-5 md:pt-1 md:text-right items-center gap-3 md:gap-0 mb-1 md:mb-0 pl-10 md:pl-0">
-        <span className="text-[24px] font-serif font-medium leading-snug text-primary">
+        <span className="text-[24px] font-serif font-semibold leading-snug text-primary">
           {event.time}
         </span>
       </div>
@@ -76,7 +76,7 @@ export function ScheduleTimeline() {
         {/* "Evening Schedule" label — bronze */}
         <div className="flex items-center justify-center gap-4 mb-3">
           <div className="h-[1px] w-12 md:w-16" style={{ backgroundColor: '#f6f4f0', opacity: 0.4 }} />
-          <p className="text-[24px] font-serif italic font-medium tracking-wider uppercase text-primary">
+          <p className="text-[24px] font-serif italic font-semibold tracking-wider uppercase text-primary">
             Evening Schedule
           </p>
           <div className="h-[1px] w-12 md:w-16" style={{ backgroundColor: '#f6f4f0', opacity: 0.4 }} />
