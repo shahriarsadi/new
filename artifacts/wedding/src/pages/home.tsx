@@ -5,7 +5,7 @@ import { ScheduleTimeline } from "@/components/ScheduleTimeline";
 
 import videoSrc from "@assets/MOnday_Final_(Families)_1775226571539.mov";
 import bgVideoSrc from "@assets/Video_1775229611598.mp4";
-import cardImg from "@assets/image_1775229810740.png";
+import cardImg from "@assets/image_1775230242536.png";
 import inviteImg from "@assets/IMG_9912_1775226571539.png";
 
 const sectionVariants: Variants = {
@@ -101,8 +101,7 @@ export default function Home() {
                   src={cardImg}
                   alt="Wedding invitation card for Shahriar Sadi & Rida Hannan"
                   data-testid="invitation-card"
-                  className="max-h-[88dvh] w-auto max-w-full object-contain drop-shadow-[0_8px_40px_rgba(0,0,0,0.8)]"
-                  style={{ mixBlendMode: "screen" }}
+                  className="max-h-[88dvh] w-auto max-w-full object-contain drop-shadow-[0_8px_60px_rgba(0,0,0,0.7)]"
                 />
               </motion.div>
 
