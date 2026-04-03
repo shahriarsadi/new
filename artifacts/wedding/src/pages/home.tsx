@@ -95,35 +95,50 @@ export default function Home() {
                 initial={{ opacity: 0, scale: 0.97 }}
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ duration: 1.4, ease: [0.16, 1, 0.3, 1] }}
-                className="absolute inset-0 flex items-center justify-center"
+                className="absolute inset-0 flex items-start justify-center pt-4"
               >
                 <img
                   src={cardImg}
                   alt="Wedding invitation card for Shahriar Sadi & Rida Hannan"
                   data-testid="invitation-card"
-                  className="absolute inset-0 w-full h-full object-contain drop-shadow-[0_8px_60px_rgba(0,0,0,0.7)]"
+                  className="absolute inset-0 w-full h-full object-contain object-top drop-shadow-[0_8px_60px_rgba(0,0,0,0.7)]"
                 />
               </motion.div>
 
-              {/* Scroll cue — pinned to bottom, above the card */}
+              {/* Scroll cue — sleek line + chevrons */}
               <motion.button
                 onClick={() => scrollTo("countdown")}
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
-                transition={{ delay: 2, duration: 1 }}
-                className="absolute bottom-6 left-0 right-0 z-20 flex flex-col items-center gap-2 cursor-pointer group"
+                transition={{ delay: 2.2, duration: 1.2 }}
+                className="absolute bottom-5 left-0 right-0 z-20 flex flex-col items-center gap-1.5 cursor-pointer group"
                 aria-label="Scroll to details"
               >
-                <span className="text-white/60 text-xs font-sans tracking-[0.2em] uppercase group-hover:text-white/90 transition-colors">
-                  Scroll to explore
-                </span>
-                <motion.div
-                  animate={{ y: [0, 6, 0] }}
-                  transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
-                  className="w-5 h-8 border border-white/30 rounded-full flex justify-center pt-1.5 group-hover:border-white/60 transition-colors"
-                >
-                  <div className="w-0.5 h-2 bg-white/50 rounded-full" />
-                </motion.div>
+                {/* Animated vertical line with traveling dot */}
+                <div className="relative w-[1px] h-10 bg-white/15 overflow-hidden">
+                  <motion.div
+                    className="absolute top-0 left-0 w-full bg-gradient-to-b from-transparent via-primary to-transparent"
+                    style={{ height: "40%" }}
+                    animate={{ y: ["-100%", "300%"] }}
+                    transition={{ duration: 1.6, repeat: Infinity, ease: "easeInOut", repeatDelay: 0.2 }}
+                  />
+                </div>
+                {/* Cascading chevrons */}
+                <div className="flex flex-col items-center -gap-1">
+                  {[0, 0.15, 0.3].map((delay) => (
+                    <motion.svg
+                      key={delay}
+                      width="14"
+                      height="8"
+                      viewBox="0 0 14 8"
+                      fill="none"
+                      animate={{ opacity: [0.2, 0.9, 0.2] }}
+                      transition={{ duration: 1.4, repeat: Infinity, ease: "easeInOut", delay }}
+                    >
+                      <path d="M1 1L7 7L13 1" stroke="white" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                    </motion.svg>
+                  ))}
+                </div>
               </motion.button>
             </section>
 
