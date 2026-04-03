@@ -134,7 +134,7 @@ export default function Home() {
                 <motion.div variants={staggerItem} className="my-6">
                   <p className="text-sm md:text-base">
                     kindly RSVP by calling{" "}
-                    <a href="tel:7183108002" className="text-cyan-600 hover:text-cyan-400 transition-colors border-b border-cyan-600/30 hover:border-cyan-400 font-serif">
+                    <a href="tel:7183108002" className="text-primary hover:text-foreground transition-colors border-b border-primary/50 hover:border-foreground font-serif">
                       (718) 310-8002
                     </a>
                     {" "}by June 25th
