@@ -30,13 +30,13 @@ function NavCard({
       initial={{ opacity: 0, y: 24 }}
       animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 24 }}
       transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1], delay: 0.1 + index * 0.12 }}
-      whileHover={{ scale: 1.03, backgroundColor: "rgba(181,133,93,0.12)" }}
+      whileHover={{ scale: 1.03, backgroundColor: "rgba(246,244,240,1)" }}
       whileTap={{ scale: 0.97 }}
       className="flex flex-col items-center gap-3 px-4 py-6 rounded-2xl border text-center w-full transition-colors"
-      style={{ borderColor: "rgba(181,133,93,0.3)", background: "rgba(181,133,93,0.06)" }}
+      style={{ borderColor: "rgba(181,133,93,0.4)", background: "rgba(246,244,240,0.92)" }}
     >
       <span className="text-primary">{icon}</span>
-      <span className="font-serif italic text-[15px] leading-snug" style={{ color: "rgba(246,244,240,0.7)" }}>
+      <span className="font-serif italic text-[15px] leading-snug" style={{ color: "rgba(90,55,20,0.75)" }}>
         {question}
       </span>
       <span className="text-[11px] tracking-[0.4em] uppercase font-sans font-semibold text-primary">

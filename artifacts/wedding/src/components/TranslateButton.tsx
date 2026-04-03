@@ -21,7 +21,7 @@ export function TranslateButton() {
       whileTap={{ scale: 0.95 }}
       className="fixed left-4 bottom-8 z-[60] flex items-center gap-1.5 px-3 py-2 rounded-full backdrop-blur-md transition-colors"
       style={{
-        background: "rgba(181,133,93,0.12)",
+        background: "rgba(246,244,240,0.92)",
         border: "1px solid rgba(181,133,93,0.4)",
       }}
       aria-label="Toggle language"

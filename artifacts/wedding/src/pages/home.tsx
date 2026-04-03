@@ -65,7 +65,7 @@ export default function Home() {
             <div className="absolute top-8 right-8 z-50">
               <button
                 onClick={toggleMute}
-                className="bg-black/40 hover:bg-black/60 text-primary border border-primary/50 px-4 py-2 rounded-full backdrop-blur-sm transition-all text-sm font-serif"
+                className="text-primary border border-primary/50 px-4 py-2 rounded-full backdrop-blur-sm transition-all text-sm font-serif" style={{ backgroundColor: 'rgba(246,244,240,0.9)' }}
               >
                 {muted ? T.unmute : T.mute}
               </button>
@@ -74,7 +74,7 @@ export default function Home() {
               <button
                 onClick={handleSkip}
                 data-testid="skip-button"
-                className="bg-primary/10 hover:bg-primary/20 text-primary border border-primary px-8 py-3 rounded-full backdrop-blur-md transition-all uppercase tracking-widest text-sm font-serif hover:scale-105 active:scale-95 shadow-[0_0_15px_rgba(201,168,76,0.3)]"
+                className="text-primary border border-primary px-8 py-3 rounded-full backdrop-blur-md transition-all uppercase tracking-widest text-sm font-serif hover:scale-105 active:scale-95 shadow-[0_0_15px_rgba(201,168,76,0.3)]" style={{ backgroundColor: 'rgba(246,244,240,0.9)' }}
               >
                 {T.enter}
               </button>
@@ -146,7 +146,7 @@ export default function Home() {
                   />
                   <div
                     className="w-11 h-11 rounded-full flex items-center justify-center backdrop-blur-sm shadow-lg"
-                    style={{ background: 'rgba(181,133,93,0.15)', border: '1.5px solid #b5855d' }}
+                    style={{ background: 'rgba(246,244,240,0.9)', border: '1.5px solid #b5855d' }}
                   >
                     <motion.svg
                       width="16" height="10" viewBox="0 0 16 10" fill="none"
