@@ -94,7 +94,7 @@ export function AttireSection() {
   const headingInView = useInView(headingRef, { once: true, margin: "-40px 0px" });
 
   return (
-    <section className="relative z-10 w-full py-10 px-4" data-testid="attire-section">
+    <section id="attire" className="relative z-10 w-full py-10 px-4" data-testid="attire-section">
       <div className="w-full max-w-xl mx-auto">
         {/* Section heading */}
         <motion.div

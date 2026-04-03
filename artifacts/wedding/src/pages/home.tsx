@@ -3,6 +3,7 @@ import { motion, AnimatePresence, type Variants } from "framer-motion";
 import { CountdownTimer } from "@/components/CountdownTimer";
 import { ScheduleTimeline } from "@/components/ScheduleTimeline";
 import { AttireSection } from "@/components/AttireSection";
+import { QuickNav } from "@/components/QuickNav";
 
 import videoSrc from "@assets/MOnday_Final_(Families)_1775226571539.mov";
 import bgVideoSrc from "@assets/Video_1775229611598.mp4";
@@ -177,6 +178,9 @@ export default function Home() {
                 <CountdownTimer />
               </motion.div>
             </section>
+
+            {/* ─── Quick Nav ────────────────────────────────────────────── */}
+            <QuickNav />
 
             {/* ─── SECTION 3: Venue & Map ───────────────────────────────── */}
             <section id="venue" className="relative z-10 px-4 py-10" data-testid="venue-section">
