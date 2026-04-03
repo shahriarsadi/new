@@ -91,7 +91,7 @@ export function QuickNav() {
           className="text-center text-[12px] tracking-[0.45em] uppercase font-sans font-semibold mb-5"
           style={{ color: "rgba(246,244,240,0.5)" }}
         >
-          How can we help?
+          Get Ready for the Big Day
         </motion.p>
         <div className="grid grid-cols-3 gap-3">
           {items.map((item, i) => (
