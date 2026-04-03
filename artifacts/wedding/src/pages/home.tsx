@@ -232,7 +232,7 @@ export default function Home() {
                   rel="noopener noreferrer"
                   data-testid="directions-link"
                   className="inline-flex items-center gap-2 border-2 text-[24px] font-sans tracking-[0.2em] uppercase font-semibold hover:opacity-80 transition-all px-7 py-2.5 rounded-full"
-                  style={{ borderColor: '#f6f4f0', color: '#f6f4f0' }}
+                  style={{ background: 'rgba(246,244,240,0.92)', borderColor: 'rgba(181,133,93,0.4)', color: '#b5855d' }}
                 >
                   {T.getDirections}
                   <svg className="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
