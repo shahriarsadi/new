@@ -26,21 +26,21 @@ export default function Home() {
   const videoRef = useRef<HTMLVideoElement>(null);
   const audioRef = useRef<HTMLAudioElement>(null);
 
-  const handleVideoEnd = () => setVideoComplete(true);
-  const handleSkip = () => setVideoComplete(true);
+  const startBgAudio = () => {
+    const audio = audioRef.current;
+    if (!audio) return;
+    audio.volume = 0.75;
+    audio.loop = true;
+    audio.play().catch(() => {});
+  };
+
+  const handleVideoEnd = () => { setVideoComplete(true); startBgAudio(); };
+  const handleSkip = () => { setVideoComplete(true); startBgAudio(); };
 
   useEffect(() => {
     const timer = setTimeout(() => setVideoComplete(true), 4000);
     return () => clearTimeout(timer);
   }, []);
-
-  useEffect(() => {
-    if (videoComplete && audioRef.current) {
-      audioRef.current.volume = 0.75;
-      audioRef.current.loop = true;
-      audioRef.current.play().catch(() => {});
-    }
-  }, [videoComplete]);
 
   const toggleMute = (e: React.MouseEvent) => {
     e.stopPropagation();
